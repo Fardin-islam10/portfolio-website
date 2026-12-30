@@ -12,7 +12,9 @@ const doors=[...document.querySelectorAll('.door')].map((el,i)=>{const L=letter(
  art.innerHTML=Array.from({length:n},(_,k)=>`<i style="--n:${k}"></i>`).join('');const px=[...art.children],at=(S,k)=>S[Math.floor(k*S.length/n)];
  return {el,draw(kind){px.forEach((p,k)=>{const [x,y]=kind=='mix'?[Math.random()*30-8,Math.random()*30-8]:at(kind=='picture'?P:L,k);p.style.setProperty('--x',x);p.style.setProperty('--y',y)})}}});
 
-try{paint(+localStorage.getItem('fardin-colours')||0)}catch(e){paint(0)}
+// new visitors see this theme first; after that, the one they chose
+const FIRST=THEMES.findIndex(t=>t[0]=='Sea');
+try{paint(+(localStorage.getItem('fardin-colours')??FIRST))}catch(e){paint(FIRST)}
 $('#hello').onclick=()=>go('N');
 $('#pal').onclick=()=>{paint(th+1,true);inkOf();scene()};
 
