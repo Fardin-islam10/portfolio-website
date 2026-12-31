@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A chatbot that can’t invent a price | S M Fardin Islam</title>
+<meta name="description" content="The AI writes the answer. A few lines of ordinary code decide if the customer sees it.">
+<link rel="canonical" href="https://buildwithfardin.netlify.app/journal/a-chatbot-that-cannot-invent-a-price.html">
+<meta name="theme-color" content="#0c1d2b">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Build with Fardin">
+<meta property="og:title" content="A chatbot that can’t invent a price">
+<meta property="og:description" content="The AI writes the answer. A few lines of ordinary code decide if the customer sees it.">
+<meta property="og:url" content="https://buildwithfardin.netlify.app/journal/a-chatbot-that-cannot-invent-a-price.html">
+<meta property="og:image" content="https://buildwithfardin.netlify.app/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "A chatbot that can’t invent a price", "description": "The AI writes the answer. A few lines of ordinary code decide if the customer sees it.", "datePublished": "2027-01-01", "url": "https://buildwithfardin.netlify.app/journal/a-chatbot-that-cannot-invent-a-price.html", "author": {"@type": "Person", "name": "S M Fardin Islam", "url": "https://buildwithfardin.netlify.app/"}}</script>
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="../css/planner-pixel.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/small-screens.css">
+<link rel="stylesheet" href="../css/pages.css">
+<script src="../js/themes.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header><a href="../index.html">Fardin<span>, software and applied AI developer</span></a><nav class="letters" aria-label="Sections"><a href="../index.html#F" aria-label="Featured work" title="Featured work">F</a><a href="../index.html#A" aria-label="About me" title="About me">A</a><a href="../index.html#R" aria-label="Real experience" title="Real experience">R</a><a href="../index.html#D" aria-label="Developer stack" title="Developer stack">D</a><a href="../index.html#I" aria-label="Ideas and learning" title="Ideas and learning" aria-current="true">I</a><a href="../index.html#N" aria-label="Need me?" title="Need me?">N</a></nav><button id="pal" aria-label="Change the colours"><span aria-hidden="true"></span><b style="font-weight:400" aria-live="polite"></b></button></header>
+<main class="page" id="main" data-letter="I"><div class="sheet"><div class="in">
+<article class="story"><a class="back" href="../index.html#I">Engineering journal</a>
+<h1>A chatbot that can’t invent a price</h1><p class="lead">The AI writes the answer. A few lines of ordinary code decide if the customer sees it.</p>
+<p class="meta"><b>Applied AI</b><time datetime="2027-01-01">1 January 2027</time><span>2 minute read</span></p>
+<div class="words">
+<p>A support chatbot can be right 99 times and still cause trouble once. If it tells a customer that a repair costs $80 when the real price is $180, somebody at the company has to fix that.</p>
+<p>You can ask an AI model not to guess. My <a href="../work/ai-support-chatbot.html">support chatbot</a> does ask. But an instruction is a request, not a guarantee, so the chatbot also checks every reply before it is shown.</p>
+<h2>Give it sources, and ask which ones it used</h2>
+<p>The help documents are split into small sections. For each question, the server finds the sections that match and sends them to the AI together with the question. The AI must answer from those sections and return the ID of each one it used.</p>
+<p>If it says it has an answer but names no real section, the reply is blocked.</p>
+<h2>Then look for the facts</h2>
+<p>The facts that hurt most have a clear shape: a price, a percentage or a phone number. This is the check, from the project’s code:</p>
+<pre><code>def facts_missing_from(text, sources):
+    allowed = {_plain(m) for s in sources
+               for m in FACTS.findall(s.text)}
+    return [m for m in FACTS.findall(text)
+            if _plain(m) not in allowed]</code></pre>
+<p>It collects every price, percentage and phone number in the sources, then does the same for the reply. Anything that is only in the reply was made up, or came from a section the AI didn’t name. Either way, the customer doesn’t see it. They get an honest “I’m not sure” and a form to reach a person.</p>
+<h2>Small things that break it</h2>
+<ul><li>AI models often write a special hyphen in a phone number. It looks normal, but the check can’t see the number. Those characters are cleaned first.</li><li>$1,200 and $1200.00 are the same price, so commas, spaces and a final .00 are removed before comparing.</li><li>If two prices apply, the AI is told to list both and never add them. A total isn’t in any document, so it would be blocked.</li></ul>
+<h2>What it doesn’t catch</h2>
+<p>This check knows three kinds of fact. A wrong opening hour or a wrong promise in plain words can still get through. The rule about using only the given sections helps there, and so does the link to the source under each answer, because the customer can open it and read.</p>
+<p>A small check that always runs is worth having, even when it doesn’t cover everything. It takes the most expensive mistake off the table.</p>
+</div>
+<nav class="next" aria-label="More articles"><a href="drawing-six-letters-with-pixels.html"><span>Previous</span>Drawing six letters with pixels</a><a href="what-our-photo-model-gets-wrong.html"><span>Next</span>What our photo model gets wrong</a></nav></article>
+</div></div></main>
+<script src="../js/page.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI booking assistant | S M Fardin Islam</title>
+<meta name="description" content="Turns a website form into a booked visit. The customer types or talks in their own words.">
+<link rel="canonical" href="https://buildwithfardin.netlify.app/work/ai-booking-assistant.html">
+<meta name="theme-color" content="#0c1d2b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Build with Fardin">
+<meta property="og:title" content="AI booking assistant">
+<meta property="og:description" content="Turns a website form into a booked visit. The customer types or talks in their own words.">
+<meta property="og:url" content="https://buildwithfardin.netlify.app/work/ai-booking-assistant.html">
+<meta property="og:image" content="https://buildwithfardin.netlify.app/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "AI booking assistant", "description": "Turns a website form into a booked visit. The customer types or talks in their own words.", "codeRepository": "https://github.com/Fardin-islam10/ai-booking-voice-agent", "url": "https://buildwithfardin.netlify.app/work/ai-booking-assistant.html", "author": {"@type": "Person", "name": "S M Fardin Islam", "url": "https://buildwithfardin.netlify.app/"}}</script>
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="../css/planner-pixel.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/small-screens.css">
+<link rel="stylesheet" href="../css/pages.css">
+<script src="../js/themes.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header><a href="../index.html">Fardin<span>, software and applied AI developer</span></a><nav class="letters" aria-label="Sections"><a href="../index.html#F" aria-label="Featured work" title="Featured work" aria-current="true">F</a><a href="../index.html#A" aria-label="About me" title="About me">A</a><a href="../index.html#R" aria-label="Real experience" title="Real experience">R</a><a href="../index.html#D" aria-label="Developer stack" title="Developer stack">D</a><a href="../index.html#I" aria-label="Ideas and learning" title="Ideas and learning">I</a><a href="../index.html#N" aria-label="Need me?" title="Need me?">N</a></nav><button id="pal" aria-label="Change the colours"><span aria-hidden="true"></span><b style="font-weight:400" aria-live="polite"></b></button></header>
+<main class="page" id="main" data-letter="F"><div class="sheet"><div class="in">
+<a class="back" href="../index.html#F">All projects</a>
+<div class="intro"><div><h1>AI booking assistant</h1><p class="lead">Turns a website form into a booked visit. The customer types or talks in their own words.</p><div class="btns"><a class="btn" href="https://ai-booking-voice-agent.onrender.com/" target="_blank" rel="noopener">Try it</a><a class="btn line" href="https://github.com/Fardin-islam10/ai-booking-voice-agent" target="_blank" rel="noopener">See the code</a></div><p class="wake">The first visit can take about a minute while the free server wakes up.</p><dl class="facts"><dt>Type</dt><dd>Portfolio demo with a made-up clinic</dd><dt>Status</dt><dd>Live</dd></dl></div>
+<img class="shotp" src="../images/booking.webp" width="1360" height="850" alt="AI booking assistant, first screen" fetchpriority="high"></div>
+<div class="body"><nav class="toc" aria-label="On this page"><a href="#problem">Problem and solution</a><a href="#how">How it works</a><a href="#plan">Architecture</a><a href="#features">Features</a><a href="#challenges">Challenges</a><a href="#limits">Limits</a><a href="#made-with">Technologies</a></nav>
+<div class="parts">
+<section id="problem"><div class="two"><div><h2>The problem</h2><p>Someone fills in a form on a clinic’s website, then waits. The team has to write back, ask the same questions, check who can book and find a free time.</p><p>An AI could do the talking, but a clinic can’t have it promise a price or give medical advice.</p></div><div><h2>The solution</h2><p>The AI has one small job: turn the customer’s words into data, such as a date or a yes. Fixed rules decide what happens next.</p><p>Every sentence the customer gets is written in a settings file, so the assistant can’t invent a promise. Medical and urgent questions go to a person.</p></div></div></section>
+<section id="how"><h2>How it works</h2><ol class="steps"><li><b>Understand</b><span>The AI turns the customer’s words into data, such as a date or a yes.</span></li><li><b>Book</b><span>Fixed rules ask the next question, offer free times and book one.</span></li><li><b>Email</b><span>It writes emails for the customer and the team.</span></li></ol></section>
+<section id="plan"><h2>Architecture</h2><div class="plan"><ul><li><b>Chat</b>Typing on the page</li><li><b>Voice</b>The browser’s own speech tools</li></ul><ul><li><b>Server</b>FastAPI</li></ul><ul><li><b>Reader</b>Groq AI, with keyword rules as a backup</li><li><b>Booking engine</b>Questions, rules, times and follow-ups</li></ul><ul><li><b>Database</b>SQLite. It refuses a second booking for the same time.</li></ul></div></section>
+<section id="features"><h2>Features</h2><ul class="ticks"><li>Works by chat or by voice</li><li>Checks who can book before it offers a time</li><li>One follow-up after 60 minutes, cancelled when the customer replies</li><li>Stops messaging when the customer says STOP</li><li>Sends nothing without permission</li><li>Keeps the booking when email is down, and sends the emails later</li></ul></section>
+<section id="challenges"><h2>Challenges</h2><div class="hard"><div><h3>Two people want the same time</h3><p>The time itself is the key of the bookings table, so the database accepts one booking and refuses the other. The second customer gets new times.</p></div><div><h3>The same message twice</h3><p>Every message has an ID. A second copy is ignored, so the customer gets one reply.</p></div><div><h3>When the AI is down</h3><p>Keyword rules read the message instead, and the conversation goes on.</p></div></div></section>
+<section id="limits"><h2>What it can’t do yet</h2><ul class="limits"><li>The chat, calendar and emails are simulated on the page. No real messages are sent.</li><li>It doesn’t answer phone calls. That needs a paid phone service.</li><li>Voice needs Chrome or Edge.</li></ul></section>
+<section id="made-with"><h2>Technologies</h2><ul class="chips"><li>Python</li><li>FastAPI</li><li>JavaScript</li><li>SQLite</li><li>Groq AI</li><li>Browser speech</li></ul></section>
+</div></div>
+<nav class="next" aria-label="More projects"><a href="ai-support-chatbot.html"><span>Previous</span>AI support chatbot</a><a href="ai-invoice-inbox.html"><span>Next</span>AI invoice inbox</a></nav>
+</div></div></main>
+<script src="../js/page.js"></script>
+</body>
+</html>

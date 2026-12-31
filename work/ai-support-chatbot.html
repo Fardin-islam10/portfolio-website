@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI support chatbot | S M Fardin Islam</title>
+<meta name="description" content="Answers customers from a company’s own help documents, shows where each answer came from, and passes them to a person when it isn’t sure.">
+<link rel="canonical" href="https://buildwithfardin.netlify.app/work/ai-support-chatbot.html">
+<meta name="theme-color" content="#0c1d2b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Build with Fardin">
+<meta property="og:title" content="AI support chatbot">
+<meta property="og:description" content="Answers customers from a company’s own help documents, shows where each answer came from, and passes them to a person when it isn’t sure.">
+<meta property="og:url" content="https://buildwithfardin.netlify.app/work/ai-support-chatbot.html">
+<meta property="og:image" content="https://buildwithfardin.netlify.app/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "AI support chatbot", "description": "Answers customers from a company’s own help documents, shows where each answer came from, and passes them to a person when it isn’t sure.", "codeRepository": "https://github.com/Fardin-islam10/ai-support-chatbot", "url": "https://buildwithfardin.netlify.app/work/ai-support-chatbot.html", "author": {"@type": "Person", "name": "S M Fardin Islam", "url": "https://buildwithfardin.netlify.app/"}}</script>
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="../css/planner-pixel.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/small-screens.css">
+<link rel="stylesheet" href="../css/pages.css">
+<script src="../js/themes.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header><a href="../index.html">Fardin<span>, software and applied AI developer</span></a><nav class="letters" aria-label="Sections"><a href="../index.html#F" aria-label="Featured work" title="Featured work" aria-current="true">F</a><a href="../index.html#A" aria-label="About me" title="About me">A</a><a href="../index.html#R" aria-label="Real experience" title="Real experience">R</a><a href="../index.html#D" aria-label="Developer stack" title="Developer stack">D</a><a href="../index.html#I" aria-label="Ideas and learning" title="Ideas and learning">I</a><a href="../index.html#N" aria-label="Need me?" title="Need me?">N</a></nav><button id="pal" aria-label="Change the colours"><span aria-hidden="true"></span><b style="font-weight:400" aria-live="polite"></b></button></header>
+<main class="page" id="main" data-letter="F"><div class="sheet"><div class="in">
+<a class="back" href="../index.html#F">All projects</a>
+<div class="intro"><div><h1>AI support chatbot</h1><p class="lead">Answers customers from a company’s own help documents, shows where each answer came from, and passes them to a person when it isn’t sure.</p><div class="btns"><a class="btn" href="https://ai-support-chatbot-subf.onrender.com/" target="_blank" rel="noopener">Try it</a><a class="btn line" href="https://github.com/Fardin-islam10/ai-support-chatbot" target="_blank" rel="noopener">See the code</a></div><p class="wake">The first visit can take about a minute while the free server wakes up.</p><dl class="facts"><dt>Type</dt><dd>Portfolio demo with a made-up company</dd><dt>Status</dt><dd>Live</dd></dl></div>
+<img class="shotp" src="../images/chatbot.webp" width="1360" height="850" alt="AI support chatbot, first screen" fetchpriority="high"></div>
+<div class="body"><nav class="toc" aria-label="On this page"><a href="#problem">Problem and solution</a><a href="#how">How it works</a><a href="#plan">Architecture</a><a href="#features">Features</a><a href="#challenges">Challenges</a><a href="#limits">Limits</a><a href="#made-with">Technologies</a></nav>
+<div class="parts">
+<section id="problem"><div class="two"><div><h2>The problem</h2><p>A chatbot that guesses is worse than no chatbot. If it makes up a price, the company has to explain it. If it gives the wrong phone number, the customer is lost.</p><p>AI models write well, but they don’t know when they are wrong.</p></div><div><h2>The solution</h2><p>The AI may only use the help documents it is given. Then ordinary code checks its reply before the customer sees it. A price, percentage or phone number that isn’t in the source blocks the reply.</p><p>When the bot can’t answer, it says so, asks for contact details and leaves the question for a person.</p></div></div></section>
+<section id="how"><h2>How it works</h2><ol class="steps"><li><b>Search</b><span>Finds the parts of the documents that match the question.</span></li><li><b>Answer</b><span>The AI answers from those parts only.</span></li><li><b>Check</b><span>A check blocks prices and phone numbers that aren’t in them, then adds the source.</span></li></ol></section>
+<section id="plan"><h2>Architecture</h2><div class="plan"><ul><li><b>Chat window</b>JavaScript. One script tag adds it to a website.</li></ul><ul><li><b>Server</b>FastAPI, with a message limit for each visitor</li></ul><ul><li><b>Search</b>Finds matching sections in the help files</li><li><b>AI</b>Groq or Claude</li><li><b>Check</b>Compares the reply with its sources</li><li><b>Storage</b>SQLite</li></ul><ul><li><b>n8n</b>Sends enquiries to Google Sheets and email</li></ul></div></section>
+<section id="features"><h2>Features</h2><ul class="ticks"><li>A link to the exact section behind each answer</li><li>Hands over when it is unsure, when asked, or when the AI fails</li><li>A fixed safety message for gas smells, without waiting for the AI</li><li>Answers in the language of the question</li><li>Works without an AI key by quoting the closest section</li><li>Help files can be edited at any time, with no restart</li></ul></section>
+<section id="challenges"><h2>Challenges</h2><div class="hard"><div><h3>Catching a made-up price</h3><p>The code collects every price, percentage and phone number in the reply and looks for each one in the sources. AI models also like special hyphens, which can hide a phone number from the check, so those are cleaned first.</p></div><div><h3>Questions in other languages</h3><p>The search only knows English words. When it finds no good match, the AI gets all the documents to read, as long as they are short.</p></div><div><h3>Never losing an enquiry</h3><p>Every enquiry is saved first and sent to n8n second. If n8n is down, the server tries again every minute, and the same enquiry is never saved twice.</p></div></div></section>
+<section id="limits"><h2>What it can’t do yet</h2><ul class="limits"><li>The check covers prices, percentages and phone numbers. It can’t catch every kind of wrong sentence.</li><li>The free AI plan allows 100 replies a day. After that, visitors get the contact form.</li></ul></section>
+<section id="made-with"><h2>Technologies</h2><ul class="chips"><li>Python</li><li>FastAPI</li><li>JavaScript</li><li>SQLite</li><li>Groq or Claude AI</li><li>n8n</li></ul></section>
+</div></div>
+<nav class="next" aria-label="More projects"><a href="pothik.html"><span>Previous</span>POTHIK</a><a href="ai-booking-assistant.html"><span>Next</span>AI booking assistant</a></nav>
+</div></div></main>
+<script src="../js/page.js"></script>
+</body>
+</html>

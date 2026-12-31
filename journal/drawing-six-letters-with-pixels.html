@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawing six letters with pixels | S M Fardin Islam</title>
+<meta name="description" content="How the letters on this site turn into pictures, with no image files.">
+<link rel="canonical" href="https://buildwithfardin.netlify.app/journal/drawing-six-letters-with-pixels.html">
+<meta name="theme-color" content="#0c1d2b">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Build with Fardin">
+<meta property="og:title" content="Drawing six letters with pixels">
+<meta property="og:description" content="How the letters on this site turn into pictures, with no image files.">
+<meta property="og:url" content="https://buildwithfardin.netlify.app/journal/drawing-six-letters-with-pixels.html">
+<meta property="og:image" content="https://buildwithfardin.netlify.app/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Drawing six letters with pixels", "description": "How the letters on this site turn into pictures, with no image files.", "datePublished": "2027-01-01", "url": "https://buildwithfardin.netlify.app/journal/drawing-six-letters-with-pixels.html", "author": {"@type": "Person", "name": "S M Fardin Islam", "url": "https://buildwithfardin.netlify.app/"}}</script>
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="../css/planner-pixel.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/small-screens.css">
+<link rel="stylesheet" href="../css/pages.css">
+<script src="../js/themes.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header><a href="../index.html">Fardin<span>, software and applied AI developer</span></a><nav class="letters" aria-label="Sections"><a href="../index.html#F" aria-label="Featured work" title="Featured work">F</a><a href="../index.html#A" aria-label="About me" title="About me">A</a><a href="../index.html#R" aria-label="Real experience" title="Real experience">R</a><a href="../index.html#D" aria-label="Developer stack" title="Developer stack">D</a><a href="../index.html#I" aria-label="Ideas and learning" title="Ideas and learning" aria-current="true">I</a><a href="../index.html#N" aria-label="Need me?" title="Need me?">N</a></nav><button id="pal" aria-label="Change the colours"><span aria-hidden="true"></span><b style="font-weight:400" aria-live="polite"></b></button></header>
+<main class="page" id="main" data-letter="I"><div class="sheet"><div class="in">
+<article class="story"><a class="back" href="../index.html#I">Engineering journal</a>
+<h1>Drawing six letters with pixels</h1><p class="lead">How the letters on this site turn into pictures, with no image files.</p>
+<p class="meta"><b>Frontend</b><time datetime="2027-01-01">1 January 2027</time><span>2 minute read</span></p>
+<div class="words">
+<p>The home page of this site is my name in six giant letters. Point at one and its pixels move into a small picture. There are no image files or animation library behind it, only text and a little CSS.</p>
+<h2>A letter is a piece of text</h2>
+<p>Each letter is seven rows of five characters. A # is a pixel and a dot is empty. This is the F:</p>
+<pre><code>#####
+#....
+#....
+####.
+#....
+#....
+#....</code></pre>
+<p>The picture for the same letter is drawn the same way on a bigger grid, 14 by 14. To make the two match, each square of the letter becomes four small ones. Now both live on one grid, and a pixel can travel from one to the other.</p>
+<h2>Sharing the pixels</h2>
+<p>A letter and its picture rarely have the same number of pixels. The page makes enough squares for the larger one. In the smaller shape, some squares sit on top of each other, where nobody can see them.</p>
+<p>JavaScript only gives each square its two numbers, x and y. CSS does the moving:</p>
+<pre><code>transform: translate(calc(var(--x) * 100%), calc(var(--y) * 100%));
+transition: transform .5s;
+transition-delay: calc(var(--n) * 2.2ms);</code></pre>
+<p>The last line is why it looks like a flow and not a jump. Every square starts a tiny moment after the one before it.</p>
+<h2>The quiet pictures above</h2>
+<p>The laptop, the robot and the others above the letters are drawn on a canvas from plain rectangles. They change about seven times a second, which gives them the feel of an old game and keeps the work small. When you leave the tab, they stop.</p>
+<h2>For people who don’t want movement</h2>
+<p>Some people turn animations off on their device. The site checks for that, and then the letters change at once and the pictures stay still. Everything can still be opened with the keyboard: press F, A, R, D, I or N, and Esc to go back.</p>
+</div>
+<nav class="next" aria-label="More articles"><a href="let-the-database-refuse-the-second-booking.html"><span>Previous</span>Let the database refuse the second booking</a><a href="a-chatbot-that-cannot-invent-a-price.html"><span>Next</span>A chatbot that can’t invent a price</a></nav></article>
+</div></div></main>
+<script src="../js/page.js"></script>
+</body>
+</html>

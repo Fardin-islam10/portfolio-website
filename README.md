@@ -10,11 +10,11 @@ My personal website. The six letters of my name, F-A-R-D-I-N, open the six parts
 
 | Letter | Section | What's inside |
 |---|---|---|
-| **F** | Featured work | Seven projects, with what they are made with and how they work |
-| **A** | About me | A pixel desk where each object answers a question |
-| **R** | Real experience | Coming soon |
-| **D** | Documents | My CV and certificates |
-| **I** | I studied | My education, skills and what I'm learning in 2027 |
+| **F** | Featured work | Seven projects. Each has its own page with the problem, the plan, the challenges and the limits |
+| **A** | About me | A pixel desk where each object answers a question, and my education |
+| **R** | Real experience | A hackathon final, my certificates and my CV |
+| **D** | Developer stack | My tools, and which projects use each one |
+| **I** | Ideas & learning | My engineering journal and what I'm learning in 2027 |
 | **N** | Need me? | A form that opens WhatsApp with the message ready to send |
 
 ![About me: a pixel window, laptop, books and phone beside my photo](images/readme-desk.webp)
@@ -35,18 +35,25 @@ HTML, CSS and JavaScript, with no framework and no build step. Hosted on Netlify
 ## Files
 
 ```
-index.html              the page
+index.html              the home page
+work/                   one page for each project
+journal/                one page for each article
 css/style.css           colours, sizes and layout
 css/small-screens.css   changes for phones and small windows
-js/content.js           projects, certificates, education and contact details
+css/pages.css           the project and journal pages
+js/themes.js            the five colour themes
+js/content.js           projects, tools, journal list, certificates, education and contact details
 js/sections.js          builds the six sections
 js/artwork.js           the pixel pictures above the letters
-js/main.js              clicks, colours, slideshow and form
+js/main.js              clicks, slideshow and form
+js/page.js              the colour button and keys on the other pages
 images/                 pictures
 cv/                     my CV
 ```
 
 To change the text or add a project, edit `js/content.js`.
+
+To add an article, copy a page in `journal/`, change its text, and add one line to `JOURNAL` in `js/content.js` and one to `sitemap.xml`.
 
 ## Run it
 

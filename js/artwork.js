@@ -15,8 +15,8 @@ const SCENES={
  A({x,y,t,k}){k(x-1,y-11,2,4,.5);k(x-2,y-13,4,3,.75);k(x-12,y-7,24,16,.17);k(x-15,y-2,3,6,.5);k(x+12,y-2,3,6,.5);const e=t%30>28?1:5;k(x-7,y-3+(5-e),4,e,.8);k(x+3,y-3+(5-e),4,e,.8);k(x-4,y+5,8,1,.8)},
  // an AI chip
  R({x,y,t,k}){k(x-11,y-11,22,22,.17);for(const d of [-7,-1,5]){k(x+d,y-14,2,3,.5);k(x+d,y+11,2,3,.5);k(x-14,y+d,3,2,.5);k(x+11,y+d,3,2,.5)}word((a,b,w,h)=>k(a,b,w,h,.8),x-9,y-7,'AI',2)},
- // a paper being searched
- D({x,y,t,k,p}){k(x-13,y-12,19,24,.17);for(let r=0;r<5;r++)k(x-10,y-8+r*4,r%2?9:13,1,.6);const a=x+5+Math.round(Math.sin(t*.09)*3),b=y+4+Math.round(Math.cos(t*.09)*3);disc((m,n,w,h)=>p(m,n,w,h,1),a,b,6);for(let i=0;i<48;i++){const u=i/48*Math.PI*2;k(Math.round(a+Math.cos(u)*6),Math.round(b+Math.sin(u)*6),1,1,.8)}for(let i=0;i<5;i++)k(a+5+i,b+5+i,2,2,.8)},
+ // a stack of servers with working lights
+ D({x,y,t,k}){for(let r=0;r<3;r++){const b=y-13+r*9;k(x-14,b,28,7,.17);k(x-10,b+3,10-r*2,1,.6);for(let i=0;i<3;i++)k(x+3+i*3,b+2,2,2,(t+r*5+i*3)%24<16?.8:.3)}},
  // a small neural network, one signal at a time
  I({x,y,t,k,p}){const L=[[[-13,-7],[-13,7]],[[0,-12],[0,0],[0,12]],[[13,-7],[13,7]]],s=Math.floor(t/7)%4;for(let j=0;j<2;j++)for(const a of L[j])for(const b of L[j+1])line(k,x+a[0],y+a[1],x+b[0],y+b[1],.3);L.forEach((r,j)=>r.forEach(([a,b])=>{disc((m,n,w,h)=>p(m,n,w,h,1),x+a,y+b,3);disc(k,x+a,y+b,3,j==s?.8:.3)}))},
  // a message being typed

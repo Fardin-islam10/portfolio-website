@@ -1,0 +1,64 @@
+/* The project pages (work folder) and the articles (journal folder). Colours, buttons and headings come from style.css. */
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{display:block;height:auto;min-height:100%;overflow:auto;background:var(--hb)}
+.skip{position:absolute;left:12px;top:-60px;z-index:9;padding:10px 16px;background:var(--ht);color:var(--hb)}.skip:focus{top:8px}
+header>a{margin-right:auto;text-decoration:none}header>a:hover{text-decoration:underline}
+header :focus-visible{outline:3px solid var(--ht);outline-offset:3px}
+
+/* the six letters, small, so every page is one press away */
+.letters{display:flex;gap:4px}
+.letters a{display:grid;place-items:center;width:36px;height:36px;background:var(--k);color:var(--ink);text-decoration:none;font-size:20px;line-height:1;transition:transform .15s steps(3)}
+.letters a:hover{transform:translateY(-4px)}.letters [aria-current]{box-shadow:0 6px 0 -2px var(--hb),0 8px 0 -1px var(--k)}
+.letters a:nth-child(1){--k:var(--c1)}.letters a:nth-child(2){--k:var(--c2)}.letters a:nth-child(3){--k:var(--c3)}.letters a:nth-child(4){--k:var(--c4)}.letters a:nth-child(5){--k:var(--c5)}.letters a:nth-child(6){--k:var(--c6)}
+
+main.page{display:block;padding:14px;background:var(--c)}
+.page[data-letter=F]{--c:var(--c1)}.page[data-letter=I]{--c:var(--c5)}
+.sheet{background:var(--hb);color:var(--ht);clip-path:var(--cut);padding:40px 48px 56px}
+.in{max-width:1180px;margin:0 auto}
+.page :focus-visible{outline:3px solid var(--ht);outline-offset:3px}
+.page .btn:focus-visible,.next a:focus-visible{outline-offset:-6px;outline-color:var(--on)}.page .btn.line:focus-visible,.next a:focus-visible{outline-color:var(--ht)}
+.back{display:inline-block;padding:8px 0;color:var(--soft)}.back:hover{color:var(--ht)}
+h1{font:400 60px/60px var(--pix);-webkit-font-smoothing:none;text-wrap:balance}
+.page h2{font-size:30px;line-height:36px;margin-bottom:14px}.page h3{font-size:20px;line-height:26px}
+.lead{max-width:34em;margin:16px 0 26px;font-size:22px;line-height:33px;text-wrap:pretty}
+
+/* the top of a project: words and facts beside its first screen */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:center;margin:14px 0 56px}
+.facts{margin:28px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;font-size:17px;line-height:25px}.facts dt{font:400 20px/25px var(--pix);-webkit-font-smoothing:none;color:var(--acc)}.facts dd{margin:0}
+.wake{margin-top:14px;font-size:16px;line-height:24px;color:var(--soft)}
+
+/* the list of parts stays beside the text on wide screens */
+.body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px}
+.toc{position:sticky;top:24px;align-self:start}.toc a{display:block;padding:8px 0 8px 16px;border-left:4px solid var(--card);text-decoration:none;font-size:17px;line-height:24px;color:var(--soft)}.toc a:hover{color:var(--ht);border-color:var(--acc)}
+.parts{display:flex;flex-direction:column;gap:52px;min-width:0}.parts p{max-width:66ch;text-wrap:pretty}.parts p+p{margin-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.ticks{display:grid;grid-template-columns:1fr 1fr;gap:14px 36px}.ticks li,.limits li{position:relative;padding-left:26px}.ticks li::before,.limits li::before{content:"";position:absolute;left:0;top:9px;width:10px;height:10px;background:var(--acc)}
+.limits{display:grid;gap:12px;max-width:66ch}.limits li::before{background:none;box-shadow:inset 0 0 0 3px var(--acc)}
+.hard{display:grid;gap:26px}.hard h3{margin-bottom:6px}.page .chips{margin:0;gap:8px}.page .chips li{font-size:17px;line-height:24px;padding:5px 12px}
+.page .steps{margin:0}
+
+/* the plan of a system: each row talks to the row above it, and a pixel carries the message */
+.plan{padding:26px;background:var(--card);clip-path:var(--cut)}.plan ul{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px}
+.plan ul+ul{position:relative;margin-top:44px}.plan ul+ul::before{content:"";position:absolute;left:calc(50% - 3px);bottom:calc(100% + 4px);width:6px;height:36px;background:repeating-linear-gradient(color-mix(in srgb,var(--ht) 45%,var(--hb)) 0 6px,transparent 6px 10px)}
+.plan ul+ul::after{content:"";position:absolute;left:calc(50% - 5px);bottom:calc(100% + 30px);width:10px;height:10px;background:var(--acc);animation:carry 2.4s steps(6) infinite}@keyframes carry{60%,100%{transform:translateY(26px)}}
+.plan li{padding:14px 16px;background:var(--hb);font-size:16px;line-height:23px;border-top:6px solid var(--acc)}.plan b{display:block;margin-bottom:4px;font:400 20px/24px var(--pix);-webkit-font-smoothing:none}
+.plan+p{margin-top:16px}
+
+.next{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:64px}.next a{padding:18px 20px;background:var(--card);clip-path:var(--cut);text-decoration:none;font:400 20px/26px var(--pix);-webkit-font-smoothing:none}.next a:hover{background:color-mix(in srgb,var(--ht) 17%,var(--hb))}.next span{display:block;font:400 16px/22px "Geist","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:auto;color:var(--soft)}.next a:last-child{text-align:right}
+
+/* an article: one quiet column */
+.story{max-width:720px;margin:0 auto}.story h1{margin-top:14px;font-size:50px;line-height:54px}.story .lead{margin:18px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:4px 20px;margin:18px 0 40px;padding-bottom:18px;border-bottom:4px solid var(--card);font-size:17px;line-height:25px;color:var(--soft)}.meta b{font-weight:400;color:var(--acc)}
+.words{font-size:20px;line-height:33px}.words>*+*{margin-top:22px}.words h2{margin:46px 0 0}.words h2+*{margin-top:12px}.words ul,.words ol{padding-left:24px;list-style:square}.words ol{list-style:decimal}.words li+li{margin-top:8px}.words li::marker{color:var(--acc)}
+.words pre{padding:18px 20px;overflow:auto;background:var(--card);font:400 16px/26px Consolas,Menlo,monospace;tab-size:2}.words :not(pre)>code{padding:2px 6px;background:var(--card);font:400 .88em Consolas,Menlo,monospace}
+.scroll{overflow:auto}.words table{width:100%;border-collapse:collapse;font-size:17px;line-height:25px;font-variant-numeric:tabular-nums}.words th{text-align:left;font:400 20px/24px var(--pix);-webkit-font-smoothing:none;color:var(--acc)}.words :is(th,td){padding:10px 16px 10px 0;border-bottom:2px solid var(--card);vertical-align:top}
+.words a,.parts p a{text-underline-offset:4px;text-decoration-color:var(--acc);text-decoration-thickness:2px}
+
+@media(max-width:1100px){.body{grid-template-columns:minmax(0,1fr)}.toc{display:none}.intro{gap:32px}h1{font-size:50px;line-height:52px}}
+@media(max-width:820px){header>a span{display:none}header{gap:12px}.letters{gap:2px}.letters a{width:32px;height:40px}
+ main.page{padding:10px}.sheet{padding:18px 18px 32px}h1,.story h1{font-size:40px;line-height:42px;overflow-wrap:break-word}.lead{font-size:20px;line-height:30px}
+ .intro,.two,.ticks,.next{grid-template-columns:minmax(0,1fr)}.intro{gap:28px;margin-bottom:44px}.two{gap:36px}.parts{gap:44px}
+ .plan{padding:16px}.plan ul{grid-auto-flow:row;gap:10px}.next a:last-child{text-align:left}.words{font-size:18px;line-height:30px}
+ .page h2{max-width:none}}
+@media(max-width:400px){.letters a{width:28px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.plan ul+ul::after{display:none}}

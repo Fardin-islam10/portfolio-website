@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoshaMukto | S M Fardin Islam</title>
+<meta name="description" content="A dengue prevention app for Bangladesh, in English and Bangla. People report places where mosquitoes may breed, and staff follow each one until it is clean.">
+<link rel="canonical" href="https://buildwithfardin.netlify.app/work/moshamukto.html">
+<meta name="theme-color" content="#0c1d2b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Build with Fardin">
+<meta property="og:title" content="MoshaMukto">
+<meta property="og:description" content="A dengue prevention app for Bangladesh, in English and Bangla. People report places where mosquitoes may breed, and staff follow each one until it is clean.">
+<meta property="og:url" content="https://buildwithfardin.netlify.app/work/moshamukto.html">
+<meta property="og:image" content="https://buildwithfardin.netlify.app/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "MoshaMukto", "description": "A dengue prevention app for Bangladesh, in English and Bangla. People report places where mosquitoes may breed, and staff follow each one until it is clean.", "codeRepository": "https://github.com/Fardin-islam10/moshamukto", "url": "https://buildwithfardin.netlify.app/work/moshamukto.html", "author": {"@type": "Person", "name": "S M Fardin Islam", "url": "https://buildwithfardin.netlify.app/"}}</script>
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="../css/planner-pixel.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/small-screens.css">
+<link rel="stylesheet" href="../css/pages.css">
+<script src="../js/themes.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header><a href="../index.html">Fardin<span>, software and applied AI developer</span></a><nav class="letters" aria-label="Sections"><a href="../index.html#F" aria-label="Featured work" title="Featured work" aria-current="true">F</a><a href="../index.html#A" aria-label="About me" title="About me">A</a><a href="../index.html#R" aria-label="Real experience" title="Real experience">R</a><a href="../index.html#D" aria-label="Developer stack" title="Developer stack">D</a><a href="../index.html#I" aria-label="Ideas and learning" title="Ideas and learning">I</a><a href="../index.html#N" aria-label="Need me?" title="Need me?">N</a></nav><button id="pal" aria-label="Change the colours"><span aria-hidden="true"></span><b style="font-weight:400" aria-live="polite"></b></button></header>
+<main class="page" id="main" data-letter="F"><div class="sheet"><div class="in">
+<a class="back" href="../index.html#F">All projects</a>
+<div class="intro"><div><h1>MoshaMukto</h1><p class="lead">A dengue prevention app for Bangladesh, in English and Bangla. People report places where mosquitoes may breed, and staff follow each one until it is clean.</p><div class="btns"><a class="btn" href="https://moshamukto-fardin-2d35.vercel.app/" target="_blank" rel="noopener">Try it</a><a class="btn line" href="https://github.com/Fardin-islam10/moshamukto" target="_blank" rel="noopener">See the code</a></div><p class="wake">The website opens at once. Its server can take about a minute to wake up.</p><dl class="facts"><dt>Type</dt><dd>Hackathon prototype by Team CODEVANCE</dd><dt>My part</dt><dd>The website, the API and the photo check</dd><dt>Result</dt><dd>AETHERMIND 2026 finalist</dd><dt>Status</dt><dd>Live</dd></dl></div>
+<img class="shotp" src="../images/moshamukto.webp" width="1360" height="850" alt="MoshaMukto, first screen" fetchpriority="high"></div>
+<div class="body"><nav class="toc" aria-label="On this page"><a href="#problem">Problem and solution</a><a href="#how">How it works</a><a href="#plan">Architecture</a><a href="#features">Features</a><a href="#challenges">Challenges</a><a href="#limits">Limits</a><a href="#made-with">Technologies</a></nav>
+<div class="parts">
+<section id="problem"><div class="two"><div><h2>The problem</h2><p>Dengue mosquitoes breed in small pockets of still water, such as old tyres, pots and blocked drains. These places are scattered and don’t last long, so inspections can miss them.</p><p>People who live nearby see them first, but have no simple way to report them and hear back.</p></div><div><h2>The solution</h2><p>A resident sends a photo and a location, with no name or contact details. An image model checks the photo, and a person reviews every report.</p><p>Staff have a target of 7 days to clear the place. The resident then sees a photo of the result and can say if it isn’t clean.</p></div></div></section>
+<section id="how"><h2>How it works</h2><ol class="steps"><li><b>Report</b><span>Someone sends a photo and a location.</span></li><li><b>Screen</b><span>A trained image model checks that it shows a possible breeding place.</span></li><li><b>Review</b><span>A person reviews it, then it goes on the map.</span></li></ol></section>
+<section id="plan"><h2>Architecture</h2><div class="plan"><ul><li><b>Website</b>React and Tailwind CSS, on Vercel</li></ul><ul><li><b>API</b>FastAPI, on Render</li></ul><ul><li><b>Photo check</b>A YOLO11n model in its own service, on Render</li><li><b>Supabase</b>PostgreSQL, private photos and staff sign-in</li></ul></div><p>The website never calls the photo check itself. The API asks for it again when the report is sent, so the check can’t be skipped.</p></section>
+<section id="features"><h2>Features</h2><ul class="ticks"><li>A four-step report form that works on a phone</li><li>A private code to follow a report</li><li>A 3D map, with a flat map for devices without 3D</li><li>A staff area for reviews, clean-ups and response times</li><li>A 7-day clean-up clock for every site</li><li>The whole app in English and Bangla</li></ul></section>
+<section id="challenges"><h2>Challenges</h2><div class="hard"><div><h3>An AI that isn’t sure</h3><p>The model’s answers fall into three groups. Clear photos are accepted, unclear ones go to a person, and the rest are refused with a chance to try again. If the service is down, the report is still accepted and marked “not screened”.</p></div><div><h3>A small, free server</h3><p>The trained model needs PyTorch, which is too big for a server with 512 MB of memory. The service runs the same model as ONNX. On 622 test pictures, both versions gave the same answers.</p></div><div><h3>Privacy</h3><p>Hidden details such as GPS are removed from photos, photos stay private, and the public map rounds each location to about 100 metres.</p></div></div></section>
+<section id="limits"><h2>What it can’t do yet</h2><ul class="limits"><li>It is a prototype. City corporations don’t receive these reports.</li><li>The model knows five kinds of object, not water. It refuses some real sites and accepts some ordinary photos.</li><li>Faces in photos are not blurred yet.</li><li>A native speaker has not reviewed the Bangla text yet.</li></ul><p style="margin-top:14px">The full test results are in <a href="../journal/what-our-photo-model-gets-wrong.html">What our photo model gets wrong</a>.</p></section>
+<section id="made-with"><h2>Technologies</h2><ul class="chips"><li>React</li><li>Tailwind CSS</li><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>YOLO11n</li><li>MapLibre</li></ul></section>
+</div></div>
+<nav class="next" aria-label="More projects"><a href="ai-invoice-inbox.html"><span>Previous</span>AI invoice inbox</a><a href="mealmate.html"><span>Next</span>MealMate</a></nav>
+</div></div></main>
+<script src="../js/page.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What our photo model gets wrong | S M Fardin Islam</title>
+<meta name="description" content="Test results for MoshaMukto’s image model, including the ones that don’t look good.">
+<link rel="canonical" href="https://buildwithfardin.netlify.app/journal/what-our-photo-model-gets-wrong.html">
+<meta name="theme-color" content="#0c1d2b">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Build with Fardin">
+<meta property="og:title" content="What our photo model gets wrong">
+<meta property="og:description" content="Test results for MoshaMukto’s image model, including the ones that don’t look good.">
+<meta property="og:url" content="https://buildwithfardin.netlify.app/journal/what-our-photo-model-gets-wrong.html">
+<meta property="og:image" content="https://buildwithfardin.netlify.app/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What our photo model gets wrong", "description": "Test results for MoshaMukto’s image model, including the ones that don’t look good.", "datePublished": "2027-01-01", "url": "https://buildwithfardin.netlify.app/journal/what-our-photo-model-gets-wrong.html", "author": {"@type": "Person", "name": "S M Fardin Islam", "url": "https://buildwithfardin.netlify.app/"}}</script>
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="../css/planner-pixel.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/small-screens.css">
+<link rel="stylesheet" href="../css/pages.css">
+<script src="../js/themes.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header><a href="../index.html">Fardin<span>, software and applied AI developer</span></a><nav class="letters" aria-label="Sections"><a href="../index.html#F" aria-label="Featured work" title="Featured work">F</a><a href="../index.html#A" aria-label="About me" title="About me">A</a><a href="../index.html#R" aria-label="Real experience" title="Real experience">R</a><a href="../index.html#D" aria-label="Developer stack" title="Developer stack">D</a><a href="../index.html#I" aria-label="Ideas and learning" title="Ideas and learning" aria-current="true">I</a><a href="../index.html#N" aria-label="Need me?" title="Need me?">N</a></nav><button id="pal" aria-label="Change the colours"><span aria-hidden="true"></span><b style="font-weight:400" aria-live="polite"></b></button></header>
+<main class="page" id="main" data-letter="I"><div class="sheet"><div class="in">
+<article class="story"><a class="back" href="../index.html#I">Engineering journal</a>
+<h1>What our photo model gets wrong</h1><p class="lead">Test results for MoshaMukto’s image model, including the ones that don’t look good.</p>
+<p class="meta"><b>Machine learning</b><time datetime="2027-01-01">1 January 2027</time><span>2 minute read</span></p>
+<div class="words">
+<p><a href="../work/moshamukto.html">MoshaMukto</a> asks people to photograph places where dengue mosquitoes may breed. Before a report is sent, an image model checks the photo. It looks for five kinds of object that can hold water: bottles, coconut shells, drain openings, tyres and pots.</p>
+<p>On the first test it looked good. Then we tried harder photos.</p>
+<h2>One model, very different scores</h2>
+<p>The first version was trained on one public dataset. On test photos from the same dataset it found 81% of the objects. On photos of everyday life it found 10%.</p>
+<p>The second version was trained on 2,822 photos from four sources. Here are both, on photos that neither was trained on:</p>
+<div class="scroll"><table><thead><tr><th>Test</th><th>Version 1</th><th>Version 2</th></tr></thead><tbody><tr><td>Same dataset: objects found</td><td>81%</td><td>85%</td></tr><tr><td>Same dataset: right when it names one</td><td>92%</td><td>90%</td></tr><tr><td>Everyday photos: objects found</td><td>10%</td><td>47%</td></tr><tr><td>Everyday photos: right when it names one</td><td>48%</td><td>81%</td></tr><tr><td>Ordinary photos wrongly accepted</td><td>10%</td><td>7%</td></tr></tbody></table></div>
+<p>Version 2 is the one online. It isn’t better at everything. On the first dataset it is right slightly less often, and it narrowly missed one of the rules we had set before training. We chose it because it does much better on everyday photos.</p>
+<h2>Our own photos were harder</h2>
+<p>We also took 13 photos of pots, drums, ponds and drains ourselves. The model accepted 4 and wasn’t sure about 2. It called a drum a vase. Thirteen photos is a tiny test, but it is the closest one to real use, and it is the weakest result.</p>
+<p>There is a simple reason. The model knows objects, not water. A dry tyre can pass, and a puddle on a roof can’t.</p>
+<h2>So the app doesn’t trust it alone</h2>
+<ul><li>At 50% confidence or more, the photo is accepted and a person reviews it.</li><li>Between 25% and 50%, the report is saved as “AI not sure” and a person decides.</li><li>Below that, the resident is asked for another photo.</li><li>If the model is offline, the report is accepted and marked “not screened”.</li></ul>
+<p>The app says “potential breeding site” and never “confirmed”. A person looks at every report before it goes on the map.</p>
+<p>The next step is a model trained on local photos. Until then, the full results stay public in the <a href="https://github.com/Fardin-islam10/moshamukto/tree/HEAD/ai-service" target="_blank" rel="noopener">model’s notes on GitHub</a>.</p>
+</div>
+<nav class="next" aria-label="More articles"><a href="a-chatbot-that-cannot-invent-a-price.html"><span>Previous</span>A chatbot that can’t invent a price</a><a href="let-the-database-refuse-the-second-booking.html"><span>Next</span>Let the database refuse the second booking</a></nav></article>
+</div></div></main>
+<script src="../js/page.js"></script>
+</body>
+</html>

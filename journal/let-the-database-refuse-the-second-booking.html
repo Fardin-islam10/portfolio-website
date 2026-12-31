@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let the database refuse the second booking | S M Fardin Islam</title>
+<meta name="description" content="Two people want the same time. One rule in the database settles it.">
+<link rel="canonical" href="https://buildwithfardin.netlify.app/journal/let-the-database-refuse-the-second-booking.html">
+<meta name="theme-color" content="#0c1d2b">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Build with Fardin">
+<meta property="og:title" content="Let the database refuse the second booking">
+<meta property="og:description" content="Two people want the same time. One rule in the database settles it.">
+<meta property="og:url" content="https://buildwithfardin.netlify.app/journal/let-the-database-refuse-the-second-booking.html">
+<meta property="og:image" content="https://buildwithfardin.netlify.app/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Let the database refuse the second booking", "description": "Two people want the same time. One rule in the database settles it.", "datePublished": "2027-01-01", "url": "https://buildwithfardin.netlify.app/journal/let-the-database-refuse-the-second-booking.html", "author": {"@type": "Person", "name": "S M Fardin Islam", "url": "https://buildwithfardin.netlify.app/"}}</script>
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="../css/planner-pixel.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/small-screens.css">
+<link rel="stylesheet" href="../css/pages.css">
+<script src="../js/themes.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header><a href="../index.html">Fardin<span>, software and applied AI developer</span></a><nav class="letters" aria-label="Sections"><a href="../index.html#F" aria-label="Featured work" title="Featured work">F</a><a href="../index.html#A" aria-label="About me" title="About me">A</a><a href="../index.html#R" aria-label="Real experience" title="Real experience">R</a><a href="../index.html#D" aria-label="Developer stack" title="Developer stack">D</a><a href="../index.html#I" aria-label="Ideas and learning" title="Ideas and learning" aria-current="true">I</a><a href="../index.html#N" aria-label="Need me?" title="Need me?">N</a></nav><button id="pal" aria-label="Change the colours"><span aria-hidden="true"></span><b style="font-weight:400" aria-live="polite"></b></button></header>
+<main class="page" id="main" data-letter="I"><div class="sheet"><div class="in">
+<article class="story"><a class="back" href="../index.html#I">Engineering journal</a>
+<h1>Let the database refuse the second booking</h1><p class="lead">Two people want the same time. One rule in the database settles it.</p>
+<p class="meta"><b>Backend</b><time datetime="2027-01-01">1 January 2027</time><span>2 minute read</span></p>
+<div class="words">
+<p>Here is a bug that is easy to write. The server checks that 10:00 is free, then saves the booking. Between those two steps, another customer does the same. Both checks say yes, and two people arrive at 10:00.</p>
+<p>It rarely shows up while you test alone. It shows up when the website gets busy.</p>
+<h2>Make the time the key</h2>
+<p>In my <a href="../work/ai-booking-assistant.html">booking assistant</a>, the bookings table is one line:</p>
+<pre><code>CREATE TABLE bookings (slot TEXT PRIMARY KEY, lead_id TEXT UNIQUE);</code></pre>
+<p>The time is the primary key, so the table can’t hold the same time twice. The customer is unique as well, so nobody can hold two visits. The code tries to save and listens for a refusal:</p>
+<pre><code>try:
+    if slot not in self.free_slots():
+        raise sqlite3.IntegrityError("no longer free")
+    ...
+except sqlite3.IntegrityError:
+    self._offer(lead, "slot_taken")
+    return</code></pre>
+<p>The first check is there to give a quick answer. The database gives the final one. The second customer hears that the time was taken and gets new times to choose from.</p>
+<h2>The same idea for messages</h2>
+<p>Messages can arrive twice too, for example when a connection drops and the sender tries again. Every message has an ID, and that ID is the key of the messages table. A second copy isn’t saved, so the customer gets one reply.</p>
+<h2>When one key isn’t enough</h2>
+<p>A bus has many seats, and one booking can hold several of them. In <a href="../work/pothik.html">POTHIK</a>, our team’s bus ticket project, the seats of a booking are saved together, so a unique key can’t protect them. There, the server locks the trip first:</p>
+<pre><code>SELECT status = 'Scheduled' AND departure &gt; NOW()
+FROM trips WHERE id = ? FOR UPDATE</code></pre>
+<p>Until the first booking is finished, a second one for the same trip has to wait. When its turn comes, it reads the seats again and sees which ones are gone.</p>
+<h2>Which one to use</h2>
+<p>If one row stands for one thing, such as a time or a message, a unique key is the simplest fix. If the rule covers several rows or a list, lock first and check after. In both, the last word belongs to the database, because it is the one place that every request has to pass.</p>
+</div>
+<nav class="next" aria-label="More articles"><a href="what-our-photo-model-gets-wrong.html"><span>Previous</span>What our photo model gets wrong</a><a href="drawing-six-letters-with-pixels.html"><span>Next</span>Drawing six letters with pixels</a></nav></article>
+</div></div></main>
+<script src="../js/page.js"></script>
+</body>
+</html>

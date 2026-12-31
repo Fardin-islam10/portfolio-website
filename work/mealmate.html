@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MealMate | S M Fardin Islam</title>
+<meta name="description" content="Tracks members, meals and costs in a shared mess, and works out who owes what each month.">
+<link rel="canonical" href="https://buildwithfardin.netlify.app/work/mealmate.html">
+<meta name="theme-color" content="#0c1d2b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Build with Fardin">
+<meta property="og:title" content="MealMate">
+<meta property="og:description" content="Tracks members, meals and costs in a shared mess, and works out who owes what each month.">
+<meta property="og:url" content="https://buildwithfardin.netlify.app/work/mealmate.html">
+<meta property="og:image" content="https://buildwithfardin.netlify.app/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "MealMate", "description": "Tracks members, meals and costs in a shared mess, and works out who owes what each month.", "codeRepository": "https://github.com/Fardin-islam10/MealMate", "url": "https://buildwithfardin.netlify.app/work/mealmate.html", "author": {"@type": "Person", "name": "S M Fardin Islam", "url": "https://buildwithfardin.netlify.app/"}}</script>
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="../css/planner-pixel.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/small-screens.css">
+<link rel="stylesheet" href="../css/pages.css">
+<script src="../js/themes.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header><a href="../index.html">Fardin<span>, software and applied AI developer</span></a><nav class="letters" aria-label="Sections"><a href="../index.html#F" aria-label="Featured work" title="Featured work" aria-current="true">F</a><a href="../index.html#A" aria-label="About me" title="About me">A</a><a href="../index.html#R" aria-label="Real experience" title="Real experience">R</a><a href="../index.html#D" aria-label="Developer stack" title="Developer stack">D</a><a href="../index.html#I" aria-label="Ideas and learning" title="Ideas and learning">I</a><a href="../index.html#N" aria-label="Need me?" title="Need me?">N</a></nav><button id="pal" aria-label="Change the colours"><span aria-hidden="true"></span><b style="font-weight:400" aria-live="polite"></b></button></header>
+<main class="page" id="main" data-letter="F"><div class="sheet"><div class="in">
+<a class="back" href="../index.html#F">All projects</a>
+<div class="intro"><div><h1>MealMate</h1><p class="lead">Tracks members, meals and costs in a shared mess, and works out who owes what each month.</p><div class="btns"><a class="btn" href="https://fardin-islam10.github.io/MealMate/" target="_blank" rel="noopener">Try it</a><a class="btn line" href="https://github.com/Fardin-islam10/MealMate" target="_blank" rel="noopener">See the code</a></div><dl class="facts"><dt>Type</dt><dd>Web app</dd><dt>Status</dt><dd>Live</dd></dl></div>
+<img class="shotp" src="../images/mealmate.webp" width="1360" height="850" alt="MealMate, first screen" fetchpriority="high"></div>
+<div class="body"><nav class="toc" aria-label="On this page"><a href="#problem">Problem and solution</a><a href="#how">How it works</a><a href="#plan">Architecture</a><a href="#features">Features</a><a href="#challenges">Challenges</a><a href="#limits">Limits</a><a href="#made-with">Technologies</a></nav>
+<div class="parts">
+<section id="problem"><div class="two"><div><h2>The problem</h2><p>In a mess, people share the cooking costs, but they don’t eat the same number of meals. At the end of the month, someone has to work out a fair share for everyone.</p></div><div><h2>The solution</h2><p>MealMate keeps the members, deposits, costs and meals in one place. It divides the total cost by the total meals to get the meal rate, then works out each person’s share and balance.</p></div></div></section>
+<section id="how"><h2>How it works</h2><ol class="steps"><li><b>Add</b><span>Add the members, their meals and the costs.</span></li><li><b>Count</b><span>It works out the meal rate and each person’s share.</span></li><li><b>Save</b><span>Everything saves in the browser, with no server.</span></li></ol></section>
+<section id="plan"><h2>Architecture</h2><div class="plan"><ul><li><b>Pages</b>Dashboard, members, costs, meal calendar and summary</li></ul><ul><li><b>Calculations</b>Plain JavaScript</li></ul><ul><li><b>Browser storage</b>localStorage, one record for each month</li></ul></div></section>
+<section id="features"><h2>Features</h2><ul class="ticks"><li>A dashboard with the current meal rate</li><li>Deposits from each member</li><li>Costs, with who paid</li><li>A calendar for full, half or no meals</li><li>A monthly summary of who owes what</li></ul></section>
+<section id="challenges"><h2>Challenges</h2><div class="hard"><div><h3>Half meals</h3><p>Some people eat only once in a day. A meal is saved as 1, 0.5 or 0, so the meal rate stays fair.</p></div><div><h3>Every month on its own</h3><p>Deposits, costs and meals are saved under their own month, so a new month never changes an old one.</p></div></div></section>
+<section id="limits"><h2>What it can’t do yet</h2><ul class="limits"><li>The data stays in one browser. Members can’t share it between devices.</li><li>There is no backup, so clearing the browser’s data removes it.</li></ul></section>
+<section id="made-with"><h2>Technologies</h2><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></section>
+</div></div>
+<nav class="next" aria-label="More projects"><a href="moshamukto.html"><span>Previous</span>MoshaMukto</a><a href="2027-planner.html"><span>Next</span>2027 planner</a></nav>
+</div></div></main>
+<script src="../js/page.js"></script>
+</body>
+</html>

@@ -11,19 +11,23 @@ const contact=()=>`<div class="reach"><form class="ask" id="ask"><div class="ask
 
 const out=u=>u.startsWith('http')?' target="_blank" rel="noopener"':'';
 const pic=p=>`<img class="shotp" src="images/${p.image}.webp" alt="${p.name}, first screen" width="1360" height="850">`;
-const go2=p=>`<div class="btns">${p.link?`<a class="btn" href="${p.link}"${out(p.link)}>Try it</a>`:''}${p.code?`<a class="btn line" href="${p.code}"${out(p.code)}>See the code</a>`:''}</div>`;
+const go2=p=>`<div class="btns"><a class="btn" href="work/${p.page}.html">See how it works</a>${p.link?`<a class="btn line" href="${p.link}"${out(p.link)}>Try it</a>`:''}${p.code?`<a class="btn line" href="${p.code}"${out(p.code)}>See the code</a>`:''}</div>`;
 const chips=p=>`<ul class="chips" aria-label="Made with">${p.stack.map(x=>`<li>${x}</li>`).join('')}</ul>`;
-const stage=i=>{const p=PROJECTS[i];return pic(p)+`<div class="say"><h3>${p.name}</h3>${go2(p)}<div class="txt"><p>${p.text}</p>${chips(p)}</div><ol class="steps" aria-label="How it works">${p.how.map((h,k)=>`<li class="${k?'':'on'}"><b>${p.steps[k]}</b><span>${h}</span></li>`).join('')}</ol>${p.by||p.note?`<p class="soft small txt">${[p.by,p.note].filter(Boolean).join(' ')}</p>`:''}</div>`};
+const stage=i=>{const p=PROJECTS[i];return pic(p)+`<div class="say"><h3>${p.name}</h3>${go2(p)}<div class="txt"><p>${p.text}</p>${chips(p)}</div>${p.by||p.note?`<p class="soft small txt">${[p.by,p.note].filter(Boolean).join(' ')}</p>`:''}</div>`};
 const projects=()=>`<div class="pick"><div class="list" role="tablist" aria-label="Projects">${PROJECTS.map((p,i)=>`<button role="tab" id="pt${i}" aria-controls="stage" aria-selected="${!i}" tabindex="${i?-1:0}">${p.name}</button>`).join('')}</div><div class="stage" id="stage" role="tabpanel" aria-labelledby="pt0">${stage(0)}</div></div>`;
 const file=f=>`images/${f}.webp`;
 const documents=()=>`<div class="docs">${DOCS.map(d=>`<article><div class="show"><div class="pics">${d.pics.map(([f,t],i)=>`<a href="${d.pdf||file(f)}" target="_blank" rel="noopener" class="${i?'':'on'}"${i?' inert':''}><img src="${file(f)}" width="1404" height="1015" alt="${t}"></a>`).join('')}</div>${d.pics.length>1?`<div class="dots">${d.pics.map(([,t],i)=>`<button data-pic="${i}" aria-label="Show picture ${i+1}: ${t}" aria-current="${!i}"></button>`).join('')}</div>`:'<div class="dots"></div>'}</div><div><h3>${d.name}</h3><p class="kind">${d.kind}</p><p>${d.text}</p><p class="soft small">${d.by}${d.when?', '+d.when:''}</p><div class="btns">${d.pdf?`<a class="btn" href="${d.pdf}" download>Download CV</a>`:`<a class="btn" href="${file(d.pics[0][0])}" target="_blank" rel="noopener">Open certificate</a>`}</div></div></article>`).join('')}</div>`;
 // a section with nothing in it yet
 const empty=words=>`<div class="soon"><p>${words}</p></div>`;
 
-const education=()=>`<div class="path">${[...EDUCATION].reverse().map((e,i,a)=>`<article class="${i==a.length-1?'now':''}"><b>${e.when}</b><h3>${e.what}</h3><p>${e.where}</p>${e.text?`<p class="soft small">${e.text}</p>`:''}</article>`).join('')}</div>`;
+const education=()=>`<h3 class="school" id="school" tabindex="-1">My education</h3><div class="path">${[...EDUCATION].reverse().map((e,i,a)=>`<article class="${i==a.length-1?'now':''}"><b>${e.when}</b><h3>${e.what}</h3><p>${e.where}</p>${e.text?`<p class="soft small">${e.text}</p>`:''}</article>`).join('')}</div>`;
 
 const learning=()=>{const d=new Date(),m=d.getFullYear()==2027?d.getMonth():-1;return `<div class="learn"><h3>Now learning <span class="soft">January to June 2027</span></h3><ol><li class="lab b" aria-hidden="true">Backend</li><li class="lab i" aria-hidden="true">AI</li>${LEARNING.map(([a,t,x],i)=>`<li class="${t=='AI'?'i':'b'} ${i==m?'on':''}" style="--k:${i+2}"><b>${a}</b>${x}<span class="tag">${t}</span></li>`).join('')}</ol></div>`};
-const skills=()=>`<div class="kit">${SKILLS.map(([a,b])=>`<div><h3>${a}</h3><ul>${b.split(', ').map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`;
+// Developer stack: every tool is a button, with one square for each project that uses it
+const used=t=>{const list=STACK.flatMap(g=>g[1]).find(x=>x[0]==t)[1].map(id=>PROJECTS.find(p=>p.page==id));return `<h3>${t}</h3>${list.length?`<p class="soft">Used in ${list.length==1?'one project':list.length+' projects'} here.</p><ul>${list.map(p=>`<li><a href="work/${p.page}.html"><img src="images/${p.image}.webp" width="1360" height="850" alt=""><span>${p.name}</span></a></li>`).join('')}</ul>`:'<p class="soft">On my skills list. No project on this site uses it yet.</p>'}`};
+const stack=()=>`<div class="bench"><div class="rack">${STACK.map(([g,l])=>`<section><h3>${g}</h3><ul>${l.map(([t,u])=>`<li><button data-tool="${t}" aria-pressed="${t=='Python'}">${t}${u.length?`<i aria-hidden="true">${'<b></b>'.repeat(u.length)}</i>`:''}</button></li>`).join('')}</ul></section>`).join('')}</div><aside class="used" id="used" aria-live="polite">${used('Python')}</aside></div>`;
+const nice=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+const journal=()=>`<div class="journal"><div class="kinds" role="group" aria-label="Kind of article">${['All',...new Set(JOURNAL.map(a=>a[2]))].map((k,i)=>`<button data-kind="${k}" aria-pressed="${!i}">${k}</button>`).join('')}</div><ul class="posts">${JOURNAL.map(([f,t,k,d,x])=>`<li data-cat="${k}"><a href="journal/${f}.html"><h3>${t}</h3><p>${x}</p><p class="meta"><span>${k}</span><time datetime="${d}">${nice(d)}</time></p></a></li>`).join('')}</ul></div>`;
 // the objects are blocks on a 24 by 22 grid: x, y, width, height, colour (h light, m middle, a accent, b dark) and * for the part that blinks
 const daytime=()=>{const h=(new Date().getUTCHours()+6)%24;return h>=6&&h<18};
 const ART={
@@ -38,24 +42,24 @@ const face=()=>`<aside class="face"><div class="photo"><img src="images/fardin.w
 const desk=()=>`<div class="me"><div class="talk"><div class="bub" aria-live="polite">${answer(DESK[0])}</div><div class="desk"><div class="objs" role="group" aria-label="Things on my desk">${DESK.map((d,i)=>`<button data-obj="${i}" aria-pressed="${!i}" class="${i?'':'on'}">${art(d[0])}<span>${d[1]}</span></button>`).join('')}</div></div></div>${face()}</div>`;
 
 
-// letter, colour, short name, title, words beside the picture, the rest, letter pixels, picture pixels
+// letter, name on the door, title, words beside the title, the rest, letter pixels, picture pixels, small words under the name
 const DOORS=[
-['F','#ff5d6c','Featured work','Featured work','<p>Pick a project, then try it.</p>',
+['F','Featured work','Featured work','<p>Pick a project to see what it does.</p>',
 projects(),
- '#####/#..../#..../####./#..../#..../#....','............../...#......#.../.############./.############./.#..........#./.#.##.##.##.#./.#.##.##.##.#./.#..........#./.#.##.##.##.#./.#.##.##.##.#./.#..........#./.############./............../..............'],
-['A','#ffb938','About me','About me','<p>Pick something on my desk.</p>',
-desk(),
- '.###./#...#/#...#/#####/#...#/#...#/#...#','....######..../..##......##../.#..........#./.#..........#./#...##..##...#/#...##..##...#/#............#/#............#/#..#......#..#/#...######...#/.#..........#./.#..........#./..##......##../....######....'],
-['R','#35c795','Real experience','Real experience','<p>Jobs, internships and client work.</p>',
-empty('Coming soon.'),
- '####./#...#/#...#/####./#.#../#..#./#...#','............../....######..../....#....#..../....#....#..../##############/#............#/#............#/#.....##.....#/##############/#.....##.....#/#............#/#............#/##############/..............'],
-['D','#73b7ff','Documents','Documents','<p>My CV and certificates.</p>',
-documents(),
- '####./#...#/#...#/#...#/#...#/#...#/####.','.########...../.#......##..../.#......###.../.#........#.../.#.#####..#.../.#........#.../.#.######.#.../.#....####..../.#.###....##../.#..#......#../.#..#......#../.####......#../....##....###./......####..##'],
-['I','#ab93ff','I studied','I studied','<p>My path so far, and what I work with.</p>',
-education()+learning()+skills(),
- '#####/..#../..#../..#../..#../..#../#####','............../......##....../....######..../..##########../##############/..##########../..#.######.##./..#...##..#.#./..#.......#.#./..##.....##.#./...#######..#./....#####..###/...........###/..............'],
-['N','#f3e9dc','Need me?','Need me?','<p>Send me a message, or pick another way.</p>',
+ '#####/#..../#..../####./#..../#..../#....','............../...#......#.../.############./.############./.#..........#./.#.##.##.##.#./.#.##.##.##.#./.#..........#./.#.##.##.##.#./.#.##.##.##.#./.#..........#./.############./............../..............','Seven projects'],
+['A','About me','About me','<p>Pick something on my desk.</p>',
+desk()+education(),
+ '.###./#...#/#...#/#####/#...#/#...#/#...#','....######..../..##......##../.#..........#./.#..........#./#...##..##...#/#...##..##...#/#............#/#............#/#..#......#..#/#...######...#/.#..........#./.#..........#./..##......##../....######....','Who I am'],
+['R','Real experience','Real experience','<p>A hackathon final, certificates and my CV.</p>',
+documents()+empty('Jobs, internships and client work: coming soon.'),
+ '####./#...#/#...#/####./#.#../#..#./#...#','............../....######..../....#....#..../....#....#..../##############/#............#/#............#/#.....##.....#/##############/#.....##.....#/#............#/#............#/##############/..............','Hackathon and CV'],
+['D','Developer stack','Developer stack','<p>Pick a tool to see where I used it.</p>',
+stack(),
+ '####./#...#/#...#/#...#/#...#/#...#/####.','.############./.#..........#./.#.##....##.#./.#..........#./.############./.#..........#./.#.##....##.#./.#..........#./.############./.#..........#./.#.##....##.#./.#..........#./.############./..............','What I build with'],
+['I','Ideas & learning','Ideas & learning','<p>My engineering journal, and what I’m learning.</p>',
+journal()+learning(),
+ '#####/..#../..#../..#../..#../..#../#####','............../......##....../....######..../..##########../##############/..##########../..#.######.##./..#...##..#.#./..#.......#.#./..##.....##.#./...#######..#./....#####..###/...........###/..............','Journal and plans'],
+['N','Need me?','Need me?','<p>Send me a message, or pick another way.</p>',
 contact(),
- '#...#/##..#/##..#/#.#.#/#..##/#..##/#...#','............../............../##############/##..........##/#.#........#.#/#..#......#..#/#...#....#...#/#....#..#....#/#...#.##.#...#/#..#......#..#/#.#........#.#/##############/............../..............']
+ '#...#/##..#/##..#/#.#.#/#..##/#..##/#...#','............../............../##############/##..........##/#.#........#.#/#..#......#..#/#...#....#...#/#....#..#....#/#...#.##.#...#/#..#......#..#/#.#........#.#/##############/............../..............','Send a message']
 ];

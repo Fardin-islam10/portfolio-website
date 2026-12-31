@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://buildwithfardin.netlify.app/sitemap.xml
