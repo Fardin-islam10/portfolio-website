@@ -1,6 +1,6 @@
-# S M Fardin Islam, portfolio
+# Build With Fardin
 
-My personal website. The six letters of my name, F-A-R-D-I-N, open the six parts of the site.
+My personal website. **Engineering ideas into useful software.** The six letters of my name, F-A-R-D-I-N, open the six parts of the site.
 
 **Live site: [buildwithfardin.netlify.app](https://buildwithfardin.netlify.app/)**
 
@@ -10,9 +10,9 @@ My personal website. The six letters of my name, F-A-R-D-I-N, open the six parts
 
 | Letter | Section | What's inside |
 |---|---|---|
-| **F** | Featured work | Seven projects. Each has its own page with the problem, the plan, the challenges and the limits |
+| **F** | Featured work | Seven projects. Each has its own page with the problem, my contribution, the architecture, real screenshots, the challenges and the limits |
 | **A** | About me | A pixel desk where each object answers a question, and my education |
-| **R** | Real experience | A hackathon final, my certificates and my CV |
+| **R** | Real experience | A hackathon final, my certificates, my CV and what I'm looking for |
 | **D** | Developer stack | My tools, and which projects use each one |
 | **I** | Ideas & learning | My engineering journal and what I'm learning in 2027 |
 | **N** | Need me? | A form that opens WhatsApp with the message ready to send |
@@ -26,6 +26,7 @@ My personal website. The six letters of my name, F-A-R-D-I-N, open the six parts
 - A window on the desk that shows day or night in Dhaka
 - Layouts for laptops, small windows and phones
 - Keyboard control: press a letter to open it and Esc to close it
+- An optional terminal: type `help` to see the commands
 - Less movement for people who turn animations off
 
 ## Made with
@@ -46,12 +47,15 @@ js/content.js           projects, tools, journal list, certificates, education a
 js/sections.js          builds the six sections
 js/artwork.js           the pixel pictures above the letters
 js/main.js              clicks, slideshow and form
+js/terminal.js          the optional terminal
 js/page.js              the colour button and keys on the other pages
 images/                 pictures
 cv/                     my CV
 ```
 
 To change the text or add a project, edit `js/content.js`.
+
+To change the learning plan, set a topic to `Planned`, `Learning now` or `Completed` in `LEARNING`. Nothing changes by itself.
 
 To add an article, copy a page in `journal/`, change its text, and add one line to `JOURNAL` in `js/content.js` and one to `sitemap.xml`.
 

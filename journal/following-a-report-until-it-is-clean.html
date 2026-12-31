@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Following a report until it is clean | Build With Fardin</title>
+<meta name="description" content="How the parts of MoshaMukto work together, from a photo to a finished clean-up.">
+<link rel="canonical" href="https://buildwithfardin.netlify.app/journal/following-a-report-until-it-is-clean.html">
+<meta name="theme-color" content="#0b1d2a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Build With Fardin">
+<meta property="og:title" content="Following a report until it is clean">
+<meta property="og:description" content="How the parts of MoshaMukto work together, from a photo to a finished clean-up.">
+<meta property="og:url" content="https://buildwithfardin.netlify.app/journal/following-a-report-until-it-is-clean.html">
+<meta property="og:image" content="https://buildwithfardin.netlify.app/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Following a report until it is clean", "description": "How the parts of MoshaMukto work together, from a photo to a finished clean-up.", "datePublished": "2027-01-01", "url": "https://buildwithfardin.netlify.app/journal/following-a-report-until-it-is-clean.html", "author": {"@type": "Person", "name": "S M Fardin Islam", "url": "https://buildwithfardin.netlify.app/"}}</script>
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="../css/planner-pixel.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/small-screens.css">
+<link rel="stylesheet" href="../css/pages.css">
+<script src="../js/themes.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header><a class="brand" href="../index.html" aria-label="Build With Fardin, home page"><span>Build With </span>Fardin</a><nav class="letters" aria-label="Sections"><a href="../index.html#F" aria-label="Featured work" title="Featured work">F</a><a href="../index.html#A" aria-label="About me" title="About me">A</a><a href="../index.html#R" aria-label="Real experience" title="Real experience">R</a><a href="../index.html#D" aria-label="Developer stack" title="Developer stack">D</a><a href="../index.html#I" aria-label="Ideas and learning" title="Ideas and learning" aria-current="true">I</a><a href="../index.html#N" aria-label="Need me?" title="Need me?">N</a></nav><button id="pal" aria-label="Change the colours"><span aria-hidden="true"></span><b style="font-weight:400" aria-live="polite"></b></button></header>
+<main class="page" id="main" data-letter="I"><div class="sheet"><div class="in">
+<article class="story"><a class="back" href="../index.html#I">Engineering journal</a>
+<h1>Following a report until it is clean</h1><p class="lead">How the parts of MoshaMukto work together, from a photo to a finished clean-up.</p>
+<p class="meta"><b>Software engineering</b><time datetime="2027-01-01">1 January 2027</time><span>2 minute read</span></p>
+<nav class="inside-this" aria-label="In this article"><h2>In this article</h2><ol><li><a href="#three-parts">Three parts</a></li><li><a href="#one-table-of-steps">One table of steps</a></li><li><a href="#no-account-needed">No account needed</a></li><li><a href="#the-resident-has-the-last-word">The resident has the last word</a></li><li><a href="#what-is-still-missing">What is still missing</a></li></ol></nav>
+<div class="words">
+<p>Taking a report is the easy half of a reporting app. The hard half is what happens next. Who looks at it? Who does the work? And how does the person who sent it find out?</p>
+<p><a href="../work/moshamukto.html">MoshaMukto</a> is our hackathon project about dengue prevention. This is how it carries one report from start to end.</p>
+<h2 id="three-parts">Three parts</h2>
+<div class="plan"><ul><li><b>Website</b>React, for residents and staff</li></ul><ul><li><b>API</b>FastAPI. It holds the rules.</li></ul><ul><li><b>Photo check</b>The image model</li><li><b>Supabase</b>Database, photos and staff sign-in</li></ul></div>
+<p>The photo check is its own service because it has different needs. It uses more memory, and it can be slow or offline. When that happens, the API still accepts the report and marks it “not screened”. A broken model shouldn’t stop somebody from reporting a problem.</p>
+<h2 id="one-table-of-steps">One table of steps</h2>
+<p>A report has seven possible states. Which one can follow which is written in a single place:</p>
+<pre tabindex="0"><code>STATUS_TRANSITIONS = {
+    "submitted": ("under_review",),
+    "under_review": ("verified", "rejected", "needs_follow_up"),
+    "needs_follow_up": ("verified", "rejected"),
+    "verified": ("action_assigned",),
+    "action_assigned": ("resolved",),
+    "rejected": (),
+    "resolved": (),
+}</code></pre>
+<p>The API refuses anything that isn’t in this table. Nobody can mark a report as resolved before a person has checked it, not even by mistake.</p>
+<h2 id="no-account-needed">No account needed</h2>
+<p>Residents don’t sign up. After sending a report they get a private code, such as 7KQ4-9XHM-2TRB, and use it to follow the report. The code leaves out letters and numbers that look alike, such as O and 0, so it is easy to copy by hand.</p>
+<p>The database keeps only a hash of the code. Someone who could read the table still couldn’t open a report with it.</p>
+<h2 id="the-resident-has-the-last-word">The resident has the last word</h2>
+<p>An officer can finish a job only with a photo taken after the work. The resident sees that photo and answers one question: is it clean now? If the answer is no, the report goes back to the officers.</p>
+<h2 id="what-is-still-missing">What is still missing</h2>
+<p>It is a prototype. No city corporation receives the reports, faces in photos are not blurred yet, and the numbers so far come from our own tests. The <a href="https://github.com/Fardin-islam10/moshamukto" target="_blank" rel="noopener">project on GitHub</a> lists what is built and what is only planned.</p>
+</div>
+<section class="points"><h2>Key points</h2><ul class="limits"><li>Split a system where the parts have different needs.</li><li>Write the allowed steps down once, and refuse the rest.</li><li>Collect less. A private code can replace an account.</li></ul></section>
+<nav class="next" aria-label="Related articles"><h2>Related articles</h2><a href="rag-without-a-vector-database.html"><span>Applied AI</span>RAG without a vector database</a><a href="reading-invoices-with-python.html"><span>Applied AI</span>Reading invoices with Python</a></nav></article>
+</div></div></main>
+<script src="../js/page.js"></script>
+</body>
+</html>

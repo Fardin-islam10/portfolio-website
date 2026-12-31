@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading invoices with Python | Build With Fardin</title>
+<meta name="description" content="From a PDF or a photo to a row that a spreadsheet can trust.">
+<link rel="canonical" href="https://buildwithfardin.netlify.app/journal/reading-invoices-with-python.html">
+<meta name="theme-color" content="#0b1d2a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Build With Fardin">
+<meta property="og:title" content="Reading invoices with Python">
+<meta property="og:description" content="From a PDF or a photo to a row that a spreadsheet can trust.">
+<meta property="og:url" content="https://buildwithfardin.netlify.app/journal/reading-invoices-with-python.html">
+<meta property="og:image" content="https://buildwithfardin.netlify.app/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Reading invoices with Python", "description": "From a PDF or a photo to a row that a spreadsheet can trust.", "datePublished": "2027-01-01", "url": "https://buildwithfardin.netlify.app/journal/reading-invoices-with-python.html", "author": {"@type": "Person", "name": "S M Fardin Islam", "url": "https://buildwithfardin.netlify.app/"}}</script>
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="../css/planner-pixel.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/small-screens.css">
+<link rel="stylesheet" href="../css/pages.css">
+<script src="../js/themes.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header><a class="brand" href="../index.html" aria-label="Build With Fardin, home page"><span>Build With </span>Fardin</a><nav class="letters" aria-label="Sections"><a href="../index.html#F" aria-label="Featured work" title="Featured work">F</a><a href="../index.html#A" aria-label="About me" title="About me">A</a><a href="../index.html#R" aria-label="Real experience" title="Real experience">R</a><a href="../index.html#D" aria-label="Developer stack" title="Developer stack">D</a><a href="../index.html#I" aria-label="Ideas and learning" title="Ideas and learning" aria-current="true">I</a><a href="../index.html#N" aria-label="Need me?" title="Need me?">N</a></nav><button id="pal" aria-label="Change the colours"><span aria-hidden="true"></span><b style="font-weight:400" aria-live="polite"></b></button></header>
+<main class="page" id="main" data-letter="I"><div class="sheet"><div class="in">
+<article class="story"><a class="back" href="../index.html#I">Engineering journal</a>
+<h1>Reading invoices with Python</h1><p class="lead">From a PDF or a photo to a row that a spreadsheet can trust.</p>
+<p class="meta"><b>Applied AI</b><time datetime="2027-01-01">1 January 2027</time><span>2 minute read</span></p>
+<nav class="inside-this" aria-label="In this article"><h2>In this article</h2><ol><li><a href="#first-open-the-file">First, open the file</a></li><li><a href="#ask-for-copies-not-answers">Ask for copies, not answers</a></li><li><a href="#money-is-not-a-float">Money is not a float</a></li><li><a href="#is-it-really-printed-there">Is it really printed there?</a></li><li><a href="#how-well-it-reads">How well it reads</a></li></ol></nav>
+<div class="words">
+<p>An invoice looks simple to a person. To a program, it is a page with words in many places, and every supplier puts them somewhere else.</p>
+<p>My <a href="../work/ai-invoice-inbox.html">invoice inbox</a> uses an AI model for the one step that needs it. Everything around that step is ordinary Python.</p>
+<h2 id="first-open-the-file">First, open the file</h2>
+<p>A PDF made by a computer has real text inside. A scan or a photo is only a picture. The code tries the text first:</p>
+<pre tabindex="0"><code>text = "\n".join(texts).strip()
+return Document(pages, text if len(text) &gt; 40 else "")</code></pre>
+<p>If there are more than 40 characters, the text goes to a language model. If not, the picture goes to a model that can see. The text is worth having for another reason too: later, it can be used to check the AI.</p>
+<h2 id="ask-for-copies-not-answers">Ask for copies, not answers</h2>
+<p>The instruction to the AI is strict. Copy only what is printed. Use null for anything missing. Never calculate, correct or guess, even when the numbers don’t add up.</p>
+<p>The last part matters most. If the AI quietly fixed a wrong total, nobody would learn that the invoice was wrong.</p>
+<p>The answer must also follow a fixed shape, with the same fields every time. An answer that doesn’t fit is refused.</p>
+<h2 id="money-is-not-a-float">Money is not a float</h2>
+<p>In most programming languages, 0.1 + 0.2 is not exactly 0.3. That is a bad base for adding up bills, so every amount becomes a Decimal, which counts the way people do.</p>
+<p>Then the sums are checked. The items should add up to the subtotal, and the subtotal with tax and charges should give the total. A difference of more than two cents goes to a person.</p>
+<h2 id="is-it-really-printed-there">Is it really printed there?</h2>
+<p>For a PDF with text, the code looks for the total, the invoice number and the bank account in the file itself. If the AI gave a number that isn’t there, a person checks it.</p>
+<p>A photo has no text to compare with. The app says so, and only the sums and the supplier rules protect that case.</p>
+<h2 id="how-well-it-reads">How well it reads</h2>
+<p>I made seven sample documents and wrote down what each one really says. In the test on 29 December 2026, the tool got 73 of 73 details right. The samples are clean and made up, so that number says the parts fit together. It doesn’t say how the tool would do with a crumpled receipt.</p>
+</div>
+<section class="points"><h2>Key points</h2><ul class="limits"><li>Use the text inside a PDF when there is some. Use the picture when there isn’t.</li><li>Ask the AI to copy, not to think.</li><li>Handle money as decimals and check it with ordinary code.</li></ul></section>
+<nav class="next" aria-label="Related articles"><h2>Related articles</h2><a href="rag-without-a-vector-database.html"><span>Applied AI</span>RAG without a vector database</a><a href="a-chatbot-that-cannot-invent-a-price.html"><span>Applied AI</span>A chatbot that can’t invent a price</a></nav></article>
+</div></div></main>
+<script src="../js/page.js"></script>
+</body>
+</html>

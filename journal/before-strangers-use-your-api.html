@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before strangers use your API | Build With Fardin</title>
+<meta name="description" content="Six small protections I added to a public API that accepts photos.">
+<link rel="canonical" href="https://buildwithfardin.netlify.app/journal/before-strangers-use-your-api.html">
+<meta name="theme-color" content="#0b1d2a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Build With Fardin">
+<meta property="og:title" content="Before strangers use your API">
+<meta property="og:description" content="Six small protections I added to a public API that accepts photos.">
+<meta property="og:url" content="https://buildwithfardin.netlify.app/journal/before-strangers-use-your-api.html">
+<meta property="og:image" content="https://buildwithfardin.netlify.app/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Before strangers use your API", "description": "Six small protections I added to a public API that accepts photos.", "datePublished": "2027-01-01", "url": "https://buildwithfardin.netlify.app/journal/before-strangers-use-your-api.html", "author": {"@type": "Person", "name": "S M Fardin Islam", "url": "https://buildwithfardin.netlify.app/"}}</script>
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="../css/planner-pixel.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/small-screens.css">
+<link rel="stylesheet" href="../css/pages.css">
+<script src="../js/themes.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header><a class="brand" href="../index.html" aria-label="Build With Fardin, home page"><span>Build With </span>Fardin</a><nav class="letters" aria-label="Sections"><a href="../index.html#F" aria-label="Featured work" title="Featured work">F</a><a href="../index.html#A" aria-label="About me" title="About me">A</a><a href="../index.html#R" aria-label="Real experience" title="Real experience">R</a><a href="../index.html#D" aria-label="Developer stack" title="Developer stack">D</a><a href="../index.html#I" aria-label="Ideas and learning" title="Ideas and learning" aria-current="true">I</a><a href="../index.html#N" aria-label="Need me?" title="Need me?">N</a></nav><button id="pal" aria-label="Change the colours"><span aria-hidden="true"></span><b style="font-weight:400" aria-live="polite"></b></button></header>
+<main class="page" id="main" data-letter="I"><div class="sheet"><div class="in">
+<article class="story"><a class="back" href="../index.html#I">Engineering journal</a>
+<h1>Before strangers use your API</h1><p class="lead">Six small protections I added to a public API that accepts photos.</p>
+<p class="meta"><b>Backend</b><time datetime="2027-01-01">1 January 2027</time><span>2 minute read</span></p>
+<nav class="inside-this" aria-label="In this article"><h2>In this article</h2><ol><li><a href="#1-say-no-before-reading">1. Say no before reading</a></li><li><a href="#2-count-visits">2. Count visits</a></li><li><a href="#3-look-at-the-size-of-the-picture-not-only-the-file">3. Look at the size of the picture, not only the file</a></li><li><a href="#4-leave-the-hidden-details-behind">4. Leave the hidden details behind</a></li><li><a href="#5-send-codes-not-sentences">5. Send codes, not sentences</a></li><li><a href="#6-start-in-the-right-order">6. Start in the right order</a></li><li><a href="#test-the-refusals">Test the refusals</a></li></ol></nav>
+<div class="words">
+<p>An API that works on your own computer has one user, and that user is on its side. Online, anyone can send it anything.</p>
+<p>The API of <a href="../work/moshamukto.html">MoshaMukto</a> accepts photos from people who have no account, on a free server with little memory. These are the protections it has. Each one is only a few lines long.</p>
+<h2 id="1-say-no-before-reading">1. Say no before reading</h2>
+<p>A request says how large it is before it sends the rest. If it is over the limit, the server refuses it at once and never reads the file. The limit is 10 MB for the photo, plus a little for the form.</p>
+<h2 id="2-count-visits">2. Count visits</h2>
+<p>One visitor can send 20 reports an hour. The number is not lower because many people can share one network, such as a campus. The counts stay in memory, and addresses are never saved to disk.</p>
+<h2 id="3-look-at-the-size-of-the-picture-not-only-the-file">3. Look at the size of the picture, not only the file</h2>
+<p>A very small file can unpack into a huge picture and fill the server’s memory. The width and height are written at the start of the file, so they can be checked before any pixels are opened:</p>
+<pre tabindex="0"><code>if image.width * image.height &gt; MAX_PIXELS[image.format]:
+    raise PhotoError("photo_too_large")</code></pre>
+<h2 id="4-leave-the-hidden-details-behind">4. Leave the hidden details behind</h2>
+<p>A phone photo can hold the place where it was taken, the time and the phone’s model. The server draws the pixels into a new, empty picture and saves that one. The hidden details are never copied.</p>
+<p>There is one trap. Phones also store the rotation there, so the picture has to be turned first. Otherwise some photos end up lying on their side.</p>
+<h2 id="5-send-codes-not-sentences">5. Send codes, not sentences</h2>
+<p>When something goes wrong, the API answers with a short code, such as photo_invalid. The website turns it into English or Bangla. The API doesn’t need to know which language the person reads.</p>
+<h2 id="6-start-in-the-right-order">6. Start in the right order</h2>
+<p>When a new version goes online, it first updates the database tables and then starts the server. A health page tells the host that the server is running, and it answers even when the database is down. That makes it easier to see which part has the problem.</p>
+<h2 id="test-the-refusals">Test the refusals</h2>
+<p>Most of these rules are about saying no, and a “no” is easy to break without noticing. The backend has its own automated tests, and they include damaged files, files that are too large and steps that aren’t allowed.</p>
+<p>None of this makes an API perfectly safe. It makes the common problems boring, and that is a good start.</p>
+</div>
+<section class="points"><h2>Key points</h2><ul class="limits"><li>Refuse bad requests as early as you can.</li><li>A small file can still be dangerous.</li><li>Remove private details before you save anything.</li></ul></section>
+<nav class="next" aria-label="Related articles"><h2>Related articles</h2><a href="let-the-database-refuse-the-second-booking.html"><span>Backend</span>Let the database refuse the second booking</a><a href="a-chatbot-that-cannot-invent-a-price.html"><span>Applied AI</span>A chatbot that can’t invent a price</a></nav></article>
+</div></div></main>
+<script src="../js/page.js"></script>
+</body>
+</html>

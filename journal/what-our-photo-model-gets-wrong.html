@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What our photo model gets wrong | S M Fardin Islam</title>
+<title>What our photo model gets wrong | Build With Fardin</title>
 <meta name="description" content="Test results for MoshaMukto’s image model, including the ones that don’t look good.">
 <link rel="canonical" href="https://buildwithfardin.netlify.app/journal/what-our-photo-model-gets-wrong.html">
-<meta name="theme-color" content="#0c1d2b">
+<meta name="theme-color" content="#0b1d2a">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Build with Fardin">
+<meta property="og:site_name" content="Build With Fardin">
 <meta property="og:title" content="What our photo model gets wrong">
 <meta property="og:description" content="Test results for MoshaMukto’s image model, including the ones that don’t look good.">
 <meta property="og:url" content="https://buildwithfardin.netlify.app/journal/what-our-photo-model-gets-wrong.html">
@@ -27,28 +27,30 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the text</a>
-<header><a href="../index.html">Fardin<span>, software and applied AI developer</span></a><nav class="letters" aria-label="Sections"><a href="../index.html#F" aria-label="Featured work" title="Featured work">F</a><a href="../index.html#A" aria-label="About me" title="About me">A</a><a href="../index.html#R" aria-label="Real experience" title="Real experience">R</a><a href="../index.html#D" aria-label="Developer stack" title="Developer stack">D</a><a href="../index.html#I" aria-label="Ideas and learning" title="Ideas and learning" aria-current="true">I</a><a href="../index.html#N" aria-label="Need me?" title="Need me?">N</a></nav><button id="pal" aria-label="Change the colours"><span aria-hidden="true"></span><b style="font-weight:400" aria-live="polite"></b></button></header>
+<header><a class="brand" href="../index.html" aria-label="Build With Fardin, home page"><span>Build With </span>Fardin</a><nav class="letters" aria-label="Sections"><a href="../index.html#F" aria-label="Featured work" title="Featured work">F</a><a href="../index.html#A" aria-label="About me" title="About me">A</a><a href="../index.html#R" aria-label="Real experience" title="Real experience">R</a><a href="../index.html#D" aria-label="Developer stack" title="Developer stack">D</a><a href="../index.html#I" aria-label="Ideas and learning" title="Ideas and learning" aria-current="true">I</a><a href="../index.html#N" aria-label="Need me?" title="Need me?">N</a></nav><button id="pal" aria-label="Change the colours"><span aria-hidden="true"></span><b style="font-weight:400" aria-live="polite"></b></button></header>
 <main class="page" id="main" data-letter="I"><div class="sheet"><div class="in">
 <article class="story"><a class="back" href="../index.html#I">Engineering journal</a>
 <h1>What our photo model gets wrong</h1><p class="lead">Test results for MoshaMukto’s image model, including the ones that don’t look good.</p>
 <p class="meta"><b>Machine learning</b><time datetime="2027-01-01">1 January 2027</time><span>2 minute read</span></p>
+<nav class="inside-this" aria-label="In this article"><h2>In this article</h2><ol><li><a href="#one-model-very-different-scores">One model, very different scores</a></li><li><a href="#our-own-photos-were-harder">Our own photos were harder</a></li><li><a href="#so-the-app-doesnt-trust-it-alone">So the app doesn’t trust it alone</a></li></ol></nav>
 <div class="words">
 <p><a href="../work/moshamukto.html">MoshaMukto</a> asks people to photograph places where dengue mosquitoes may breed. Before a report is sent, an image model checks the photo. It looks for five kinds of object that can hold water: bottles, coconut shells, drain openings, tyres and pots.</p>
 <p>On the first test it looked good. Then we tried harder photos.</p>
-<h2>One model, very different scores</h2>
+<h2 id="one-model-very-different-scores">One model, very different scores</h2>
 <p>The first version was trained on one public dataset. On test photos from the same dataset it found 81% of the objects. On photos of everyday life it found 10%.</p>
 <p>The second version was trained on 2,822 photos from four sources. Here are both, on photos that neither was trained on:</p>
 <div class="scroll"><table><thead><tr><th>Test</th><th>Version 1</th><th>Version 2</th></tr></thead><tbody><tr><td>Same dataset: objects found</td><td>81%</td><td>85%</td></tr><tr><td>Same dataset: right when it names one</td><td>92%</td><td>90%</td></tr><tr><td>Everyday photos: objects found</td><td>10%</td><td>47%</td></tr><tr><td>Everyday photos: right when it names one</td><td>48%</td><td>81%</td></tr><tr><td>Ordinary photos wrongly accepted</td><td>10%</td><td>7%</td></tr></tbody></table></div>
 <p>Version 2 is the one online. It isn’t better at everything. On the first dataset it is right slightly less often, and it narrowly missed one of the rules we had set before training. We chose it because it does much better on everyday photos.</p>
-<h2>Our own photos were harder</h2>
+<h2 id="our-own-photos-were-harder">Our own photos were harder</h2>
 <p>We also took 13 photos of pots, drums, ponds and drains ourselves. The model accepted 4 and wasn’t sure about 2. It called a drum a vase. Thirteen photos is a tiny test, but it is the closest one to real use, and it is the weakest result.</p>
 <p>There is a simple reason. The model knows objects, not water. A dry tyre can pass, and a puddle on a roof can’t.</p>
-<h2>So the app doesn’t trust it alone</h2>
+<h2 id="so-the-app-doesnt-trust-it-alone">So the app doesn’t trust it alone</h2>
 <ul><li>At 50% confidence or more, the photo is accepted and a person reviews it.</li><li>Between 25% and 50%, the report is saved as “AI not sure” and a person decides.</li><li>Below that, the resident is asked for another photo.</li><li>If the model is offline, the report is accepted and marked “not screened”.</li></ul>
 <p>The app says “potential breeding site” and never “confirmed”. A person looks at every report before it goes on the map.</p>
 <p>The next step is a model trained on local photos. Until then, the full results stay public in the <a href="https://github.com/Fardin-islam10/moshamukto/tree/HEAD/ai-service" target="_blank" rel="noopener">model’s notes on GitHub</a>.</p>
 </div>
-<nav class="next" aria-label="More articles"><a href="a-chatbot-that-cannot-invent-a-price.html"><span>Previous</span>A chatbot that can’t invent a price</a><a href="let-the-database-refuse-the-second-booking.html"><span>Next</span>Let the database refuse the second booking</a></nav></article>
+<section class="points"><h2>Key points</h2><ul class="limits"><li>Test on photos that look like real use, not only on the training dataset.</li><li>Better on average can still be worse in one place. Say where.</li><li>Give the unsure cases to a person.</li></ul></section>
+<nav class="next" aria-label="Related articles"><h2>Related articles</h2><a href="let-the-database-refuse-the-second-booking.html"><span>Backend</span>Let the database refuse the second booking</a><a href="drawing-six-letters-with-pixels.html"><span>Frontend</span>Drawing six letters with pixels</a></nav></article>
 </div></div></main>
 <script src="../js/page.js"></script>
 </body>

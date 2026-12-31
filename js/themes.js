@@ -1,6 +1,6 @@
 // The five colour themes. Every page loads this file first, so the colours are right before anything is drawn.
 // name, pixels, header, header text, then one colour for each letter
-const THEMES=[['Planner','#151316','#151316','#f3efe9','#ff5d6c #ffb938 #35c795 #73b7ff #ab93ff #f3e9dc'],['Sunset','#26101c','#26101c','#ffe9d6','#ffd668 #ffb45e #ff936c #ff8296 #ec92c8 #c7a5f2'],['Sea','#0c1d2b','#0c1d2b','#dcf3ef','#dcf3ef #ace5dd #79d1d2 #68bbdf #8badef #bab4f6'],['Paper','#1a1816','#1a1816','#f5f2ec','#f5f2ec #e7e2d9 #d8d1c5 #c9c0b1 #bab09e #ff5d6c'],['Night','#f5e9da','#0d0c10','#f5e9da','#4a1c2c #4a3314 #14403a #1b3357 #35245c #232228']];
+const THEMES=[['Planner','#151316','#151316','#f3efe9','#ff5d6c #ffb938 #35c795 #73b7ff #ab93ff #f3e9dc'],['Sunset','#26101c','#26101c','#ffe9d6','#ffd668 #ffb45e #ff936c #ff8296 #ec92c8 #c7a5f2'],['Sea','#0b1d2a','#0b1d2a','#ddf5f0','#ddf5f0 #a9e3dc #70c6d5 #6cb3e0 #83a9e9 #b9adf2'],['Paper','#1a1816','#1a1816','#f5f2ec','#f5f2ec #e7e2d9 #d8d1c5 #c9c0b1 #bab09e #ff5d6c'],['Night','#f5e9da','#0d0c10','#f5e9da','#4a1c2c #4a3314 #14403a #1b3357 #35245c #232228']];
 // new visitors see Sea first; after that, the one they chose
 let th=THEMES.findIndex(t=>t[0]=='Sea');
 try{const saved=localStorage.getItem('fardin-colours');if(saved!==null&&THEMES[+saved])th=+saved}catch(e){}

@@ -18,7 +18,7 @@ let now=null;
 const cans=[...document.querySelectorAll('.scene')];let clock=0,inkRGB='21,19,22',lightA=1,tone=1;
 function size(){const small=phone.matches,H=small?560:box.clientHeight,
   // the biggest square size at which every word still fits its door
-  cell=small?3:Math.max(3,Math.min(9,Math.floor(innerWidth/6/37.9),Math.floor(H/112))),Wd=small?innerWidth:Math.max(innerWidth-84*5,innerWidth/6),band=Math.max(92,(innerHeight-56)/6),art=Math.min(innerWidth*.134,innerHeight*.44)/cell;
+  cell=small?3:Math.max(3,Math.min(9,Math.floor(innerWidth/6/37.9),Math.floor(H/112))),Wd=small?innerWidth:Math.max(innerWidth-84*5,innerWidth/6),band=doors.find(d=>!d.el.classList.contains('is')).el.clientHeight,art=Math.min(innerWidth*.134,innerHeight*.44)/cell;
  cans.forEach(c=>{const W=Math.ceil(Wd/cell),h=Math.ceil(H/cell),V=small?Math.floor(band/cell):h,T=h-V;c.width=W;c.height=h;c.style.width=W*cell+'px';c.style.height=h*cell+'px';
   // on phones the picture sits between the letter and its label
   c.g={W,H:h,V,T,small,c:small?Math.round((band-10+innerWidth-172)/2/cell):W>>1,a0:Math.round(h/2-art/2),b0:Math.round(h/2+art/2),b1:h-Math.ceil(74/cell)-1}});scene()}
@@ -28,7 +28,7 @@ const getColor=i=>{const h=THEMES[th][4].split(' ')[i];return [1,3,5].map(n=>par
 function inkOf(){const h=THEMES[th][1],night=THEMES[th][0]=='Night';inkRGB=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join();lightA=night?.3:1;tone=1}
 
 
-function show(id){now=doors.find(d=>d.el.id==id)||null;if(now)wake(now.el);box.classList.toggle('open',!!now);doors.forEach(d=>{const is=d==now;d.el.classList.toggle('is',is);d.el.querySelector('.knob').setAttribute('aria-expanded',is);d.draw(is?'picture':'letter');d.el.querySelector('.art').style.marginTop='';if(is)d.el.querySelector('.room').scrollTop=0});
+function show(id){now=doors.find(d=>d.el.id==id)||null;if(now)wake(now.el);box.classList.toggle('open',!!now);document.body.classList.toggle('inside',!!now);size();doors.forEach(d=>{const is=d==now;d.el.classList.toggle('is',is);d.el.querySelector('.knob').setAttribute('aria-expanded',is);d.draw(is?'picture':'letter');d.el.querySelector('.art').style.marginTop='';if(is)d.el.querySelector('.room').scrollTop=0});
  $('#tip').textContent=now?'Pick another letter':'Open a letter';scene();if(now&&now.el.id=='A')setTimeout(reveal,calm?0:560);if(now){now.el.querySelector('h2').focus({preventScroll:true});if(phone.matches)now.el.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}}
 const go=id=>{if(id)location.hash=id;else{const l=now&&now.el;history.pushState(null,'',location.pathname+location.search);show();if(l)l.querySelector('.knob').focus({preventScroll:true,focusVisible:false})}};
 doors.forEach(d=>{const k=d.el.querySelector('.knob');k.onclick=()=>go(d.el.id);d.el.querySelector('.close').onclick=()=>go();
@@ -52,12 +52,15 @@ document.querySelectorAll('.show').forEach(b=>{const a=[...b.querySelectorAll('.
  const go=n=>{at=n%a.length;a.forEach((x,i)=>{x.classList.toggle('on',i==at);x.inert=i!=at});d.forEach((x,i)=>x.setAttribute('aria-current',i==at))},play=()=>{clearInterval(timer);if(!calm)timer=setInterval(()=>{if(!document.hidden&&now&&now.el.contains(b))go(at+1)},4000)};
  d.forEach((x,i)=>x.onclick=()=>{go(i);play()});play()});
 let step=0;const light=()=>{document.querySelectorAll('.flow,.steps').forEach(f=>[...f.children].forEach((l,i,a)=>l.classList.toggle('on',i==step%a.length)));step++};light();if(!calm)setInterval(()=>{if(!document.hidden&&now)light()},1100);
-$('#ask').addEventListener('submit',e=>{e.preventDefault();const f=e.target.elements,name=f.name.value.trim(),msg=f.msg.value.trim();for(const x of [f.name,f.msg])if(!x.value.trim()){x.value='';x.reportValidity();return}
+// the form says what is missing beside the box, and clears it as soon as something is typed
+const need=[['name','noname','Please write your name.'],['msg','nomsg','Please write a message.']],mark=(x,id,t)=>{$('#'+id).textContent=t;t?x.setAttribute('aria-invalid','true'):x.removeAttribute('aria-invalid')};
+need.forEach(([n,id])=>{const x=$('#ask').elements[n];x.addEventListener('input',()=>{if(x.value.trim())mark(x,id,'')})});
+$('#ask').addEventListener('submit',e=>{e.preventDefault();const f=e.target.elements,name=f.name.value.trim(),msg=f.msg.value.trim(),bad=need.filter(([n,id,t])=>{const no=!f[n].value.trim();mark(f[n],id,no?t:'');return no});$('#sent').textContent='';if(bad.length){f[bad[0][0]].focus();return}
  const text=`Hi Fardin, I’m ${name}. It’s about ${f.topic.value.toLowerCase()}.\n\n${msg}`,mail=CONTACT[0][2]+'?subject='+encodeURIComponent('Message from '+name)+'&body='+encodeURIComponent(text);
- window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`,'_blank','noopener');$('#sent').innerHTML='WhatsApp is opening with your message. Press send there. <a>No WhatsApp? Email it</a>';$('#sent a').href=mail});
+ window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`,'_blank','noopener');$('#sent').innerHTML='WhatsApp should open in a new tab. Your message isn’t sent until you press send there. <a>No WhatsApp? Email it</a>';$('#sent a').href=mail});
 document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;let ok=true;try{await navigator.clipboard.writeText(b.dataset.copy)}catch(x){const t=document.createElement('textarea');t.value=b.dataset.copy;b.after(t);t.select();ok=document.execCommand('copy');t.remove()}b.textContent=ok?'Copied':'Select it';setTimeout(()=>b.textContent='Copy',1600)});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));addEventListener('popstate',()=>show(location.hash.slice(1)));
-addEventListener('keydown',e=>{if(e.key=='Escape'&&now)go();else if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea')&&/^[fardin]$/i.test(e.key))go(e.key.toUpperCase())});
+addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;if(e.key=='Escape'&&now)go();else if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea')&&/^[fardin]$/i.test(e.key))go(e.key.toUpperCase())});
 inkOf();size();addEventListener('resize',size);phone.addEventListener('change',size);
 // the scenes move a few steps a second, like an old game, and rest when the page is hidden
 if(!calm)setInterval(()=>{if(!document.hidden){clock++;scene()}},140);

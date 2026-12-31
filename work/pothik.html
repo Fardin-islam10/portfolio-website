@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>POTHIK | S M Fardin Islam</title>
+<title>POTHIK | Build With Fardin</title>
 <meta name="description" content="A bus ticket booking website for Bangladesh. Passengers book seats, and three other panels run the trips, the money and the accounts.">
 <link rel="canonical" href="https://buildwithfardin.netlify.app/work/pothik.html">
-<meta name="theme-color" content="#0c1d2b">
+<meta name="theme-color" content="#0b1d2a">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Build with Fardin">
+<meta property="og:site_name" content="Build With Fardin">
 <meta property="og:title" content="POTHIK">
 <meta property="og:description" content="A bus ticket booking website for Bangladesh. Passengers book seats, and three other panels run the trips, the money and the accounts.">
 <meta property="og:url" content="https://buildwithfardin.netlify.app/work/pothik.html">
@@ -27,14 +27,15 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the text</a>
-<header><a href="../index.html">Fardin<span>, software and applied AI developer</span></a><nav class="letters" aria-label="Sections"><a href="../index.html#F" aria-label="Featured work" title="Featured work" aria-current="true">F</a><a href="../index.html#A" aria-label="About me" title="About me">A</a><a href="../index.html#R" aria-label="Real experience" title="Real experience">R</a><a href="../index.html#D" aria-label="Developer stack" title="Developer stack">D</a><a href="../index.html#I" aria-label="Ideas and learning" title="Ideas and learning">I</a><a href="../index.html#N" aria-label="Need me?" title="Need me?">N</a></nav><button id="pal" aria-label="Change the colours"><span aria-hidden="true"></span><b style="font-weight:400" aria-live="polite"></b></button></header>
+<header><a class="brand" href="../index.html" aria-label="Build With Fardin, home page"><span>Build With </span>Fardin</a><nav class="letters" aria-label="Sections"><a href="../index.html#F" aria-label="Featured work" title="Featured work" aria-current="true">F</a><a href="../index.html#A" aria-label="About me" title="About me">A</a><a href="../index.html#R" aria-label="Real experience" title="Real experience">R</a><a href="../index.html#D" aria-label="Developer stack" title="Developer stack">D</a><a href="../index.html#I" aria-label="Ideas and learning" title="Ideas and learning">I</a><a href="../index.html#N" aria-label="Need me?" title="Need me?">N</a></nav><button id="pal" aria-label="Change the colours"><span aria-hidden="true"></span><b style="font-weight:400" aria-live="polite"></b></button></header>
 <main class="page" id="main" data-letter="F"><div class="sheet"><div class="in">
 <a class="back" href="../index.html#F">All projects</a>
 <div class="intro"><div><h1>POTHIK</h1><p class="lead">A bus ticket booking website for Bangladesh. Passengers book seats, and three other panels run the trips, the money and the accounts.</p><div class="btns"><a class="btn" href="https://github.com/Fardin-islam10/POTHIK.com----PHP-project-" target="_blank" rel="noopener">See the code</a></div><dl class="facts"><dt>Type</dt><dd>University project, team of four</dd><dt>My part</dt><dd>Login, registration and the admin panel</dd><dt>Status</dt><dd>Runs on a local server. Not online yet.</dd></dl></div>
 <img class="shotp" src="../images/pothik.webp" width="1360" height="850" alt="POTHIK, first screen" fetchpriority="high"></div>
-<div class="body"><nav class="toc" aria-label="On this page"><a href="#problem">Problem and solution</a><a href="#how">How it works</a><a href="#plan">Architecture</a><a href="#features">Features</a><a href="#challenges">Challenges</a><a href="#limits">Limits</a><a href="#made-with">Technologies</a></nav>
+<div class="body"><nav class="toc" aria-label="On this page"><a href="#problem">Problem and solution</a><a href="#mine">My contribution</a><a href="#how">How it works</a><a href="#plan">Architecture</a><a href="#features">Features</a><a href="#challenges">Challenges</a><a href="#limits">Limits</a><a href="#made-with">Technologies</a></nav>
 <div class="parts">
 <section id="problem"><div class="two"><div><h2>The problem</h2><p>Four kinds of people use one booking website, and each needs something different. A passenger wants a seat. A driver wants today’s trips. Accounts staff check payments. The admin looks after everything else.</p><p>It also has to be safe. A driver must never open an admin page, and two passengers must never hold the same seat.</p></div><div><h2>The solution</h2><p>Everyone logs in on the same page. The server looks at the role on the account and opens the right panel. Every panel checks that role again on each page.</p><p>When a passenger books, the server locks the trip and checks the seats once more before it saves the booking.</p></div></div></section>
+<section id="mine"><h2>My contribution</h2><p>I developed the login, registration and admin modules. The admin panel covers users, drivers, vehicles, routes, trips, bookings, complaints, notices and settings.</p><p>I also added the live check that tells people if an email is already in use. My teammates built the passenger, driver and accounts panels.</p></section>
 <section id="how"><h2>How it works</h2><ol class="steps"><li><b>Search</b><span>The passenger finds a trip and sees which seats are free.</span></li><li><b>Choose</b><span>The server checks the seats again, so two people can’t book the same one.</span></li><li><b>Pay</b><span>The passenger pays and gets a ticket. Accounts staff check the payment.</span></li></ol></section>
 <section id="plan"><h2>Architecture</h2><div class="plan"><ul><li><b>Browser</b>HTML, CSS and JavaScript</li></ul><ul><li><b>Controllers</b>PHP. They read and check the forms, and check the role.</li></ul><ul><li><b>Views</b>The pages for each panel</li><li><b>Models</b>PHP classes that run the SQL</li></ul><ul><li><b>Database</b>MySQL</li></ul></div><p>It follows the MVC structure in plain PHP, without a framework.</p></section>
 <section id="features"><h2>Features</h2><ul class="ticks"><li>Search trips, choose seats, pay and see tickets</li><li>Cancel a booking or send a complaint</li><li>Drivers start and finish trips, and report issues</li><li>Accounts staff check payments, make refunds and see reports</li><li>The admin manages users, drivers, vehicles, routes, trips and notices</li><li>New drivers wait for the admin’s approval</li></ul></section>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG without a vector database | Build With Fardin</title>
+<meta name="description" content="How my support chatbot finds the right help section with plain Python.">
+<link rel="canonical" href="https://buildwithfardin.netlify.app/journal/rag-without-a-vector-database.html">
+<meta name="theme-color" content="#0b1d2a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Build With Fardin">
+<meta property="og:title" content="RAG without a vector database">
+<meta property="og:description" content="How my support chatbot finds the right help section with plain Python.">
+<meta property="og:url" content="https://buildwithfardin.netlify.app/journal/rag-without-a-vector-database.html">
+<meta property="og:image" content="https://buildwithfardin.netlify.app/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "RAG without a vector database", "description": "How my support chatbot finds the right help section with plain Python.", "datePublished": "2027-01-01", "url": "https://buildwithfardin.netlify.app/journal/rag-without-a-vector-database.html", "author": {"@type": "Person", "name": "S M Fardin Islam", "url": "https://buildwithfardin.netlify.app/"}}</script>
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="../css/planner-pixel.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/small-screens.css">
+<link rel="stylesheet" href="../css/pages.css">
+<script src="../js/themes.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header><a class="brand" href="../index.html" aria-label="Build With Fardin, home page"><span>Build With </span>Fardin</a><nav class="letters" aria-label="Sections"><a href="../index.html#F" aria-label="Featured work" title="Featured work">F</a><a href="../index.html#A" aria-label="About me" title="About me">A</a><a href="../index.html#R" aria-label="Real experience" title="Real experience">R</a><a href="../index.html#D" aria-label="Developer stack" title="Developer stack">D</a><a href="../index.html#I" aria-label="Ideas and learning" title="Ideas and learning" aria-current="true">I</a><a href="../index.html#N" aria-label="Need me?" title="Need me?">N</a></nav><button id="pal" aria-label="Change the colours"><span aria-hidden="true"></span><b style="font-weight:400" aria-live="polite"></b></button></header>
+<main class="page" id="main" data-letter="I"><div class="sheet"><div class="in">
+<article class="story"><a class="back" href="../index.html#I">Engineering journal</a>
+<h1>RAG without a vector database</h1><p class="lead">How my support chatbot finds the right help section with plain Python.</p>
+<p class="meta"><b>Applied AI</b><time datetime="2027-01-01">1 January 2027</time><span>2 minute read</span></p>
+<nav class="inside-this" aria-label="In this article"><h2>In this article</h2><ol><li><a href="#cut-the-documents-into-sections">Cut the documents into sections</a></li><li><a href="#rare-words-count-more">Rare words count more</a></li><li><a href="#customers-use-other-words">Customers use other words</a></li><li><a href="#when-the-search-finds-nothing">When the search finds nothing</a></li><li><a href="#when-i-would-change-it">When I would change it</a></li></ol></nav>
+<div class="words">
+<p>RAG is short for retrieval-augmented generation. The idea is simpler than the name. Before the AI answers, find the text that holds the answer and give it to the AI.</p>
+<p>Many guides start with embeddings and a vector database. My <a href="../work/ai-support-chatbot.html">support chatbot</a> has six short help files, so I started with something smaller: a word search in plain Python.</p>
+<h2 id="cut-the-documents-into-sections">Cut the documents into sections</h2>
+<p>Each heading in a help file becomes one section. There are 28 of them. A section covers one topic, such as the price of a visit, so it can be shown to the customer as the source.</p>
+<h2 id="rare-words-count-more">Rare words count more</h2>
+<p>If a customer asks “how much is a visit on Sunday?”, the word “Sunday” says more than the word “visit”. The search gives every word a weight. A word that appears in few sections gets a high one:</p>
+<pre tabindex="0"><code>weight = math.log(1 + (total - n + 0.5) / (n + 0.5))</code></pre>
+<p>Here, total is the number of sections and n is how many of them contain the word. A section’s score adds the weights of the words it shares with the question. Long sections get a small penalty, because they match more words by chance. This method is known as BM25, and search engines have used it for a long time.</p>
+<h2 id="customers-use-other-words">Customers use other words</h2>
+<p>A customer writes “cost”, and the document says “price”. A word search sees two different words. A short list connects them:</p>
+<pre tabindex="0"><code>SYNONYMS = {
+    "cost": "price", "fee": "price",
+    "clogged": "block", "faucet": "tap",
+    "saturday": "weekend", ...
+}</code></pre>
+<p>Word endings are cut as well, so “booking” and “booked” both match “book”.</p>
+<h2 id="when-the-search-finds-nothing">When the search finds nothing</h2>
+<p>The list is in English. A question in Spanish matches almost nothing. So the code measures how much of the question the best section covers. If that is less than half, and the documents are short, the AI gets every section to read.</p>
+<p>That costs more for one question, but the customer still gets an answer.</p>
+<h2 id="when-i-would-change-it">When I would change it</h2>
+<p>This works because the help files are few and short. With thousands of pages, a hand-written word list would fall behind, and reading everything would no longer be possible. That is where embeddings start to earn their place.</p>
+<p>Finding the text is only half of the work. The other half is checking what the AI does with it, and that is in <a href="a-chatbot-that-cannot-invent-a-price.html">A chatbot that can’t invent a price</a>.</p>
+</div>
+<section class="points"><h2>Key points</h2><ul class="limits"><li>RAG means: find the right text first, then let the AI answer from it.</li><li>For a small set of documents, word search can be enough.</li><li>Plan for the case where the search finds nothing.</li></ul></section>
+<nav class="next" aria-label="Related articles"><h2>Related articles</h2><a href="reading-invoices-with-python.html"><span>Applied AI</span>Reading invoices with Python</a><a href="a-chatbot-that-cannot-invent-a-price.html"><span>Applied AI</span>A chatbot that can’t invent a price</a></nav></article>
+</div></div></main>
+<script src="../js/page.js"></script>
+</body>
+</html>
