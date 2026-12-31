@@ -13,9 +13,8 @@ const WHATSAPP='8801788416113';
 
 // Your projects, best first. Copy a line to add one, and put its picture (1360 by 850) in the images folder as a .webp file.
 const GH='https://github.com/Fardin-islam10/',WAIT='The first visit can take about a minute while the free server wakes up.';
-// The planner is its own website. Put its address here when it is online; until then Try it works only on your PC.
-const PLANNER_SITE='';
-const PLANNER=PLANNER_SITE||(location.protocol=='file:'?'../planner/index.html':'');
+// The planner is its own website.
+const PLANNER='https://plnuryear.netlify.app/';
 const PROJECTS=[
  {name:'POTHIK',text:'A bus ticket booking website for Bangladesh, with separate panels for passengers, drivers, accounts staff and the admin.',
   stack:['PHP','MySQL','JavaScript','HTML','CSS','Ajax and JSON'],steps:['Search','Choose','Pay'],how:['The passenger finds a trip and sees which seats are free.','The server checks the seats again, so two people can’t book the same one.','The passenger pays and gets a ticket. Accounts staff check the payment.'],by:'University project by a team of four. I built the login, registration and admin panel.',
@@ -35,9 +34,9 @@ const PROJECTS=[
  {name:'MealMate',text:'Tracks members, meals and costs in a shared mess, and works out who owes what each month.',
   stack:['HTML','CSS','JavaScript'],steps:['Add','Count','Save'],how:['Add the members, their meals and the costs.','It works out the meal rate and each person’s share.','Everything saves in the browser, with no server.'],
   image:'mealmate',link:'https://fardin-islam10.github.io/MealMate/',code:GH+'MealMate'},
- {name:'2027 planner',text:'A planner that draws the year as 365 pixels and keeps days, goals and habits in folders.',
-  stack:['HTML','CSS','JavaScript'],steps:['Pick','Plan','Save'],how:['Every day of the year is one pixel you can open.','Tasks, events, goals and habits connect to the same days.','Everything saves in the browser, with a backup file.'],by:'Made with help from Claude.',
-  image:'planner-home',link:PLANNER},
+ {name:'2027 planner',text:'A free planner for students. It reads a class routine from a screenshot and draws the year as 365 pixels.',
+  stack:['HTML','CSS','JavaScript','Tesseract.js'],steps:['Read','Plan','Save'],how:['Tesseract.js reads the screenshot in the browser, and you check the classes.','Classes, exams, tasks and habits connect to the same days.','Everything saves on your own device, with a backup file.'],by:'Made with help from Claude.',
+  image:'planner-2027',link:PLANNER,code:GH+'Planner-2027'},
 ];
 
 // Your CV, then your certificates, newest first. pdf: a file to open instead of the picture.
