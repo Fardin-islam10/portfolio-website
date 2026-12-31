@@ -7,12 +7,13 @@ body{font:400 19px/28px "Geist","Segoe UI Variable Display","Segoe UI",system-ui
 a{color:inherit}ul{list-style:none;padding:0}img{display:block;width:100%;height:auto}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:4px solid var(--ink);outline-offset:-10px}
 header{flex:none;height:var(--bar);display:flex;align-items:center;gap:28px;padding:0 24px;color:var(--ht);font:400 20px/1 var(--pix);-webkit-font-smoothing:none}
-.brand{margin-right:auto}#tip{opacity:.7}
-#hello{height:36px;padding:0 16px;background:var(--ht);color:var(--hb);font:inherit;-webkit-font-smoothing:none}#hello:hover{opacity:.85}#hello:focus-visible{outline-color:var(--ht);outline-offset:3px}
+.brand{margin-right:auto;white-space:nowrap}#tip{opacity:.7;display:none}.inside #tip{display:block}
+/* the CV is the filled button; the terminal is the quiet one */
+#cv,#openterm{display:flex;align-items:center;height:36px;padding:0 16px;font:inherit;-webkit-font-smoothing:none;text-decoration:none;white-space:pre}#cv{background:var(--ht);color:var(--hb)}#cv:hover{opacity:.85}#openterm{background:color-mix(in srgb,var(--ht) 20%,var(--hb));color:var(--ht)}#openterm:hover{background:color-mix(in srgb,var(--ht) 32%,var(--hb))}:is(#cv,#openterm):focus-visible{outline:3px solid var(--ht);outline-offset:3px}.short{display:none}
 #pal{display:flex;align-items:center;gap:10px;height:44px;font:inherit;-webkit-font-smoothing:none}#pal:focus-visible{outline-color:var(--ht);outline-offset:2px}#pal span{display:flex;gap:2px}#pal i{width:10px;height:20px}
 
 /* the short introduction above the letters. It makes room when a letter is open. */
-.welcome{flex:none;display:flex;align-items:center;justify-content:space-between;gap:20px 40px;padding:8px 24px 24px;color:var(--ht)}.welcome h1{font:400 40px/44px var(--pix);-webkit-font-smoothing:none;text-wrap:balance}.welcome p{margin-top:6px;max-width:44em;font-size:18px;line-height:26px;color:color-mix(in srgb,var(--ht) 72%,var(--hb))}.welcome .btns{flex:none}.welcome{--acc:var(--c3);--on:var(--ink);--cut:polygon(6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px),0 6px,6px 6px)}[data-night] .welcome{--acc:var(--ht);--on:var(--hb)}.welcome .btn:focus-visible{outline:3px solid var(--on);outline-offset:-7px}.welcome .btn.line:focus-visible{outline-color:var(--ht)}
+.welcome{flex:none;padding:8px 24px 24px;color:var(--ht)}.welcome h1{font:400 40px/44px var(--pix);-webkit-font-smoothing:none;text-wrap:balance}.welcome p{margin-top:6px;font-size:18px;line-height:26px;color:color-mix(in srgb,var(--ht) 72%,var(--hb))}
 .inside .welcome{display:none}
 
 /* six letters, six doors */

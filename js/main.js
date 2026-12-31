@@ -11,7 +11,6 @@ const doors=[...document.querySelectorAll('.door')].map((el,i)=>{const L=letter(
  return {el,draw(kind){px.forEach((p,k)=>{const [x,y]=kind=='mix'?[Math.random()*30-8,Math.random()*30-8]:at(kind=='picture'?P:L,k);p.style.setProperty('--x',x);p.style.setProperty('--y',y)})}}});
 
 paint(th);
-$('#hello').onclick=()=>go('N');
 $('#pal').onclick=()=>{paint(th+1,true);inkOf();scene()};
 
 let now=null;
@@ -29,7 +28,7 @@ function inkOf(){const h=THEMES[th][1],night=THEMES[th][0]=='Night';inkRGB=[1,3,
 
 
 function show(id){now=doors.find(d=>d.el.id==id)||null;if(now)wake(now.el);box.classList.toggle('open',!!now);document.body.classList.toggle('inside',!!now);size();doors.forEach(d=>{const is=d==now;d.el.classList.toggle('is',is);d.el.querySelector('.knob').setAttribute('aria-expanded',is);d.draw(is?'picture':'letter');d.el.querySelector('.art').style.marginTop='';if(is)d.el.querySelector('.room').scrollTop=0});
- $('#tip').textContent=now?'Pick another letter':'Open a letter';scene();if(now&&now.el.id=='A')setTimeout(reveal,calm?0:560);if(now){now.el.querySelector('h2').focus({preventScroll:true});if(phone.matches)now.el.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}}
+ scene();if(now&&now.el.id=='A')setTimeout(reveal,calm?0:560);if(now){now.el.querySelector('h2').focus({preventScroll:true});if(phone.matches)now.el.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}}
 const go=id=>{if(id)location.hash=id;else{const l=now&&now.el;history.pushState(null,'',location.pathname+location.search);show();if(l)l.querySelector('.knob').focus({preventScroll:true,focusVisible:false})}};
 doors.forEach(d=>{const k=d.el.querySelector('.knob');k.onclick=()=>go(d.el.id);d.el.querySelector('.close').onclick=()=>go();
  // the picture scrolls away with the page inside the door
